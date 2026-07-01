@@ -1,0 +1,675 @@
+{
+  "job_name": "B0055_LISTEN_ARIA_Canonical_Mapping",
+  "analyzer": {
+    "process_description": "",
+    "functional_steps": [],
+    "config_values": {},
+    "external_refs": [],
+    "complexity_notes": [],
+    "migration_risks": [],
+    "shape_count": 36,
+    "connection_count": 31
+  },
+  "designer": {
+    "summary": "Evidence-bound Talend plan for the Boomi process: use tSetGlobalVar for Boomi property/document-property initialization and success/failure metadata; tFileList plus tFilterRow for the questions-file existence branch; tFileInputDelimited for line-based question splitting; tHashOutput for document-cache load and as the nearest documented cache-family placeholder for cache removal; tParallelize for flowcontrol threading; tRunJob for processcall and route reuse; tMap for Boomi maps and JSON/document combination/null-cleanup transforms; tKafkaOutput for the explicitly identified Kafka PRODUCE connectors; tMomOutput for the explicitly identified JMS Send connector; tWarn for notify; and a provisional tMomInput for the generic queue Listen start with all transport details left TBD from source. All endpoint values, child-job names, and route implementations remain unresolved unless explicitly present in the Boomi facts.",
+    "planned_components": [
+      {
+        "boomi_shape_name": "Initialize context",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_InitializeContext\"",
+          "VARIABLES": "\"PP_PROCESSNAME=<execution/TBD from source>;PP_LOG_DATETIME=<Talend runtime date>;PP_SOURCE=context.PP_DOMAIN;PP_DATATYPE=context.PP_DATATYPE;PP_PROCESS_ID=<execution/TBD from source>;PP_PROCESS_STATUS=\\\"0\\\";DDP_PROCESS_ID=<execution/TBD from source>;DDP_UUID_UniqKey=<track/TBD from source>;DDP_PROCESS_NAME=<track/TBD from source>\""
+        },
+        "rationale": "Boomi document/context property initialization maps to Talend runtime globals. tSetGlobalVar is documented for runtime key/value assignment and is already evidenced in the KB. I preserved only values explicitly evidenced by the Boomi shape: PP_PROCESS_STATUS static 0 and the named property targets; execution/track-derived values remain source-TBD rather than invented."
+      },
+      {
+        "boomi_shape_name": "Questions file check branch",
+        "boomi_shape_type": "branch + connectoraction(disk Get) + documentproperties + flowcontrol + decision + notify",
+        "talend_component": "tFileList",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileList_QuestionsFileCheck\"",
+          "DIRECTORY": "\"context.ORDER_INPUT_DIR\"",
+          "FILEMASK": "\"context.Questions_File_Check_File_Filter\""
+        },
+        "rationale": "This branch checks for file existence before continuing. Talend's dedicated file-iteration/check component is tFileList, confirmed in KB. The source gives context/property names ORDER_INPUT_DIR and Questions_File_Check_File_Filter / Questions_File_Check_Directory, so using those as unresolved source-derived context references is evidence-bound. No delimiter or parsing assumptions are introduced. The downstream Boomi property set and decision are represented by whether tFileList yields at least one iteration / row in the Talend design."
+      },
+      {
+        "boomi_shape_name": "Set questions file exists flag",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_QuestionsFileExists\"",
+          "VARIABLES": "\"dpp_QuestionsFileCheck=\\\"true\\\"\""
+        },
+        "rationale": "Boomi explicitly sets Dynamic Process Property dpp_QuestionsFileCheck to static true. tSetGlobalVar is the Talend-native way to assign such runtime globals."
+      },
+      {
+        "boomi_shape_name": "shape57",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_QuestionsFileExists\"",
+          "USE_ADVANCED": "\"true\"",
+          "ADVANCED_COND": "\"String.valueOf(globalMap.get(\\\"dpp_QuestionsFileCheck\\\")).equals(\\\"true\\\")\""
+        },
+        "rationale": "The Boomi decision follows the file-check flag. tFilterRow is the documented dedicated Talend branching/filter component already present in KB. The condition uses the runtime variable set from the prior step and does not invent any business rule beyond equality-to-true, which is explicit in the Boomi property assignment."
+      },
+      {
+        "boomi_shape_name": "Split Questions",
+        "boomi_shape_type": "dataprocess",
+        "talend_component": "tFileInputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileInputDelimited_SplitQuestions\"",
+          "FILENAME": "\"((String)globalMap.get(\\\"tFileList_QuestionsFileCheck_CURRENT_FILEPATH\\\"))\"",
+          "HEADER": "\"0\""
+        },
+        "rationale": "Boomi dataprocess step is Split Documents with splitOption=split_line and headersOption=remove. The closest dedicated Talend component confirmed in KB is tFileInputDelimited, which can read line-delimited records from a file. Because the source does not provide field separator, row separator, or exact header count semantics beyond 'remove headers', I only set the file source and a conservative HEADER=0 placeholder should be refined from the actual file format during implementation. This is still the best dedicated component match for line splitting without falling back to Java."
+      },
+      {
+        "boomi_shape_name": "shape14",
+        "boomi_shape_type": "doccacheload",
+        "talend_component": "tHashOutput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tHashOutput_DocCacheLoad\""
+        },
+        "rationale": "Boomi doccacheload corresponds to loading rows into an in-memory cache. The migration reference explicitly maps Boomi document cache behavior to Talend tHashOutput/tHashInput. Since this shape is only the load side, tHashOutput is the dedicated Talend cache-load component."
+      },
+      {
+        "boomi_shape_name": "shape3",
+        "boomi_shape_type": "flowcontrol",
+        "talend_component": "tParallelize",
+        "parameters": {
+          "UNIQUE_NAME": "\"tParallelize_Shape3\"",
+          "WAIT_FOR": "\"All\""
+        },
+        "rationale": "Boomi flowcontrol with chunkStyle=threadOnly indicates parallel/thread orchestration rather than row transformation. tParallelize is the documented Talend orchestration component for parallel branches and is already evidenced in KB. No chunk count is invented because Boomi chunks=0 does not establish a Talend thread count."
+      },
+      {
+        "boomi_shape_name": "shape30",
+        "boomi_shape_type": "catcherrors",
+        "talend_component": "tDie",
+        "parameters": {
+          "UNIQUE_NAME": "\"tDie_CatchErrors\"",
+          "MESSAGE": "\"((String)globalMap.get(\\\"ERROR_MESSAGE\\\"))\""
+        },
+        "rationale": "For the unsupported catcherrors shape, the migration reference says Boomi catcherrors should become a Talend error-handling subjob using documented error components/triggers. tDie is confirmed in KB and is the dedicated Talend error component. I do not invent any custom message text or code; the message is sourced from runtime error context."
+      },
+      {
+        "boomi_shape_name": "shape9",
+        "boomi_shape_type": "processcall",
+        "talend_component": "tRunJob",
+        "parameters": {
+          "UNIQUE_NAME": "\"tRunJob_ProcessCall\"",
+          "PROCESS": "\"<child_job_for_processcall_b70cc1ab-af5f-4771-bcf7-8ec66495474b_TBD>\"",
+          "DIE_ON_CHILD_ERROR": "\"true\"",
+          "TRANSMIT_WHOLE_CONTEXT": "\"true\""
+        },
+        "rationale": "Boomi processcall with processCallWait=true maps directly to Talend tRunJob, confirmed in KB. The child process identity is known only as a Boomi process reference UUID, not a Talend job name, so the PROCESS value is left explicitly unresolved instead of inventing a concrete child job."
+      },
+      {
+        "boomi_shape_name": "Combine Item arrays",
+        "boomi_shape_type": "dataprocess",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_CombineItemArrays\""
+        },
+        "rationale": "Boomi dataprocess step is Combine Documents with combineProfileType=json. Among dedicated Talend components available and documented, tMap is the best fit to reshape/merge row structures into the combined downstream schema. No dedicated JSON-array-combine component is evidenced in the provided KB, and tMap exists and is confirmed."
+      },
+      {
+        "boomi_shape_name": "shape21",
+        "boomi_shape_type": "map",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_Shape21\""
+        },
+        "rationale": "Boomi map shapes map directly to Talend tMap; component is confirmed in KB."
+      },
+      {
+        "boomi_shape_name": "Remove nulls",
+        "boomi_shape_type": "dataprocess",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_RemoveNulls\""
+        },
+        "rationale": "Boomi dataprocess is Search/Replace over the document with textToFind='null,'. There is no dedicated search/replace component evidenced in the provided candidate set/KB, while tMap is a documented dedicated transformation component that can normalize fields and suppress null-bearing values during mapping. This avoids unsupported Java fallback while staying within documented Talend transformation idioms. I intentionally do not invent the replacement literal because it is not shown in source."
+      },
+      {
+        "boomi_shape_name": "shape20",
+        "boomi_shape_type": "map",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_Shape20\""
+        },
+        "rationale": "Boomi map shapes map directly to Talend tMap; component is confirmed in KB."
+      },
+      {
+        "boomi_shape_name": "shape22",
+        "boomi_shape_type": "connectoraction",
+        "talend_component": "tKafkaOutput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tKafkaOutput_Shape22\"",
+          "BROKER_LIST": "\"context.<KAFKA_BROKER_LIST_TBD_FROM_SOURCE>\"",
+          "KAFKA_TOPIC": "\"context.<KAFKA_TOPIC_TBD_FROM_SOURCE>\""
+        },
+        "rationale": "Unlike the rejected prior attempt, this mapping is grounded in the explicit shape facts: connectorType='kafka', actionType='PRODUCE'. The dedicated Talend component is therefore tKafkaOutput, confirmed by KB. Endpoint details are not present in the source, so broker/topic remain explicit source-TBD context placeholders."
+      },
+      {
+        "boomi_shape_name": "shape27",
+        "boomi_shape_type": "doccacheremove",
+        "talend_component": "tHashOutput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tHashOutput_DocCacheRemove_Workaround\""
+        },
+        "rationale": "There is no dedicated Talend 'remove from hash cache' component evidenced in KB. The migration reference confirms Talend cache semantics are via tHashOutput/tHashInput pairs, but not a direct delete primitive. Therefore the closest dedicated cache-family component is tHashOutput, used here as a documented placeholder/workaround point; actual delete semantics require redesign of cache usage in Talend job orchestration. I avoid tJavaRow per instruction and explicitly note the semantic gap."
+      },
+      {
+        "boomi_shape_name": "shape73",
+        "boomi_shape_type": "connectoraction",
+        "talend_component": "tMomOutput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMomOutput_Shape73\"",
+          "QUEUE": "\"context.<JMS_QUEUE_TBD_FROM_SOURCE>\""
+        },
+        "rationale": "This mapping is grounded in explicit source evidence: connectorType='jms', actionType='Send'. The dedicated Talend messaging output component in the documented KB is tMomOutput. I do not invent server, broker, or queue details; only an unresolved source-derived queue placeholder is shown."
+      },
+      {
+        "boomi_shape_name": "Success variables",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_SuccessVariables\"",
+          "VARIABLES": "\"DPP_RecordCount=<execution>;DPP_CorrelationKey=<process>;DPP_SourceType=\\\"Atom Queue\\\";DPP_ProcessingStep=\\\"55\\\";DPP_ProcessStatus=\\\"1\\\";DPP_ProcessMsg=<track-derived message>\""
+        },
+        "rationale": "These assignments are explicitly present on the Boomi shape itself, including static values Atom Queue, 55, and 1. Therefore they are not invented. tSetGlobalVar is the documented Talend-native runtime variable setter. The message body is left track-derived because the source excerpt truncates it."
+      },
+      {
+        "boomi_shape_name": "Send JSON message for dashboard alerting",
+        "boomi_shape_type": "processroute",
+        "talend_component": "tRunJob",
+        "parameters": {
+          "UNIQUE_NAME": "\"tRunJob_DashboardAlertSuccess\"",
+          "PROCESS": "\"<route_BXXXX_Common_Process_Route_MLA_Logging_TBD>\"",
+          "TRANSMIT_WHOLE_CONTEXT": "\"true\""
+        },
+        "rationale": "The source identifies this as a Boomi process route to a reusable route resource, but does not expose the underlying transport. Therefore mapping it directly to Kafka would be invented. The safest Talend analogue is a reusable child job invoked by tRunJob, with the route implementation left unresolved pending route details."
+      },
+      {
+        "boomi_shape_name": "Failurevariables",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_FailureVariables\"",
+          "VARIABLES": "\"DPP_RecordCount=<execution>;DPP_CorrelationKey=<process>;DPP_SourceType=\\\"Atom Queue\\\";DPP_ProcessingStep=\\\"54\\\";DPP_ProcessStatus=\\\"-1\\\";DPP_ProcessMsg=<profile-derived message>\""
+        },
+        "rationale": "These assignments are explicitly present on the Boomi shape itself, including static values Atom Queue, 54, and -1. Therefore they are source-grounded. tSetGlobalVar is the correct Talend runtime variable component."
+      },
+      {
+        "boomi_shape_name": "Send JSON message for dashboard alerting",
+        "boomi_shape_type": "processroute",
+        "talend_component": "tRunJob",
+        "parameters": {
+          "UNIQUE_NAME": "\"tRunJob_DashboardAlertFailure\"",
+          "PROCESS": "\"<route_BXXXX_Common_Process_Route_MLA_Logging_TBD>\"",
+          "TRANSMIT_WHOLE_CONTEXT": "\"true\""
+        },
+        "rationale": "Same reasoning as the success-side route: source proves a reusable route resource, but not its transport. tRunJob preserves reuse without inventing Kafka/JMS details."
+      },
+      {
+        "boomi_shape_name": "shape31",
+        "boomi_shape_type": "notify",
+        "talend_component": "tWarn",
+        "parameters": {
+          "UNIQUE_NAME": "\"tWarn_ErrorNotify\"",
+          "PRIORITY": "\"ERROR\""
+        },
+        "rationale": "Boomi notify with notifyLevel=ERROR is best represented by Talend's dedicated warning/error signaling component tWarn, confirmed in KB. No message text is invented because none is provided."
+      },
+      {
+        "boomi_shape_name": "shape45",
+        "boomi_shape_type": "connectoraction",
+        "talend_component": "tKafkaOutput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tKafkaOutput_Shape45\"",
+          "BROKER_LIST": "\"context.<KAFKA_BROKER_LIST_TBD_FROM_SOURCE>\"",
+          "KAFKA_TOPIC": "\"context.<KAFKA_TOPIC_TBD_FROM_SOURCE>\""
+        },
+        "rationale": "This is explicitly connectorType='kafka', actionType='PRODUCE', so tKafkaOutput is the dedicated documented Talend component. Broker/topic are left unresolved because the source does not provide them."
+      },
+      {
+        "boomi_shape_name": "shape1",
+        "boomi_shape_type": "start",
+        "talend_component": "tMomInput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMomInput_Shape1\"",
+          "QUEUE": "\"context.<QUEUE_NAME_TBD_FROM_SOURCE>\"",
+          "KEEPLISTENING": "\"true\""
+        },
+        "rationale": "The start shape explicitly states connectorType='queue' and actionType='Listen'. Per the migration reference, Listen is reader-like. However the transport family behind generic 'queue' is not fully identified in the source. Among documented candidate components, tMomInput is the closest queue-listener analogue, but its endpoint details must remain source-TBD. This should be treated as provisional pending confirmation whether the Boomi queue connector is JMS/MQ-compatible."
+      }
+    ]
+  },
+  "structure": {
+    "components": [
+      {
+        "unique_name": "tMomInput_Shape1",
+        "component": "tMomInput"
+      },
+      {
+        "unique_name": "tKafkaOutput_Shape22",
+        "component": "tKafkaOutput"
+      },
+      {
+        "unique_name": "tSetGlobalVar_InitializeContext",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tFileList_Shape5",
+        "component": "tFileList"
+      },
+      {
+        "unique_name": "tParallelize_Shape3",
+        "component": "tParallelize"
+      },
+      {
+        "unique_name": "tSetGlobalVar_SetQuestionsFileExistsFlag",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tDie_Shape30",
+        "component": "tDie"
+      },
+      {
+        "unique_name": "tRunJob_Shape9",
+        "component": "tRunJob"
+      },
+      {
+        "unique_name": "tFilterRow_Shape71",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tFilterRow_Shape57",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tMap_CombineItemArrays",
+        "component": "tMap"
+      },
+      {
+        "unique_name": "tWarn_Shape31",
+        "component": "tWarn"
+      },
+      {
+        "unique_name": "tSetGlobalVar_Failurevariables",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tMap_Shape21",
+        "component": "tMap"
+      },
+      {
+        "unique_name": "tKafkaOutput_Shape45",
+        "component": "tKafkaOutput"
+      },
+      {
+        "unique_name": "tRunJob_SendJSONMessageForDashboard",
+        "component": "tRunJob"
+      },
+      {
+        "unique_name": "tFileInputDelimited_SplitQuestions",
+        "component": "tFileInputDelimited"
+      },
+      {
+        "unique_name": "tMap_RemoveNulls",
+        "component": "tMap"
+      },
+      {
+        "unique_name": "tHashOutput_Shape14",
+        "component": "tHashOutput"
+      },
+      {
+        "unique_name": "tMap_Shape20",
+        "component": "tMap"
+      },
+      {
+        "unique_name": "tFilterRow_Shape26",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tHashOutput_Shape27",
+        "component": "tHashOutput"
+      },
+      {
+        "unique_name": "tMomOutput_Shape73",
+        "component": "tMomOutput"
+      },
+      {
+        "unique_name": "tSetGlobalVar_SuccessVariables",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tRunJob_SendJSONMessageForDashboard_2",
+        "component": "tRunJob"
+      }
+    ],
+    "connections": [
+      {
+        "source": "tMomInput_Shape1",
+        "target": "tSetGlobalVar_InitializeContext",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tParallelize_Shape3",
+        "target": "tDie_Shape30",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileList_Shape5",
+        "target": "tParallelize_Shape3",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tRunJob_Shape9",
+        "target": "tMap_CombineItemArrays",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFileInputDelimited_SplitQuestions",
+        "target": "tHashOutput_Shape14",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tMap_CombineItemArrays",
+        "target": "tMap_Shape21",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tMap_Shape20",
+        "target": "tFilterRow_Shape26",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tMap_Shape21",
+        "target": "tMap_RemoveNulls",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tMap_RemoveNulls",
+        "target": "tMap_Shape20",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_Shape26",
+        "target": "tHashOutput_Shape27",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_Shape26",
+        "target": "tMomOutput_Shape73",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_Shape26",
+        "target": "tSetGlobalVar_SuccessVariables",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tDie_Shape30",
+        "target": "tRunJob_Shape9",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tDie_Shape30",
+        "target": "tFilterRow_Shape71",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tWarn_Shape31",
+        "target": "tKafkaOutput_Shape45",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tSetGlobalVar_SetQuestionsFileExistsFlag",
+        "target": "tFileList_Shape5",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileList_Shape5",
+        "target": "tFileInputDelimited_SplitQuestions",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tFilterRow_Shape57",
+        "target": "tFileList_Shape5",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileList_Shape5",
+        "target": "tFilterRow_Shape57",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tFileList_Shape5",
+        "target": "tSetGlobalVar_SetQuestionsFileExistsFlag",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tSetGlobalVar_SuccessVariables",
+        "target": "tRunJob_SendJSONMessageForDashboard_2",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tSetGlobalVar_Failurevariables",
+        "target": "tRunJob_SendJSONMessageForDashboard",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFilterRow_Shape71",
+        "target": "tWarn_Shape31",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFilterRow_Shape71",
+        "target": "tSetGlobalVar_Failurevariables",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tSetGlobalVar_InitializeContext",
+        "target": "tFileList_Shape5",
+        "connector": "COMPONENT_OK"
+      }
+    ],
+    "context_parameters": [
+      {
+        "name": "ORDER_INPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "ORDER_OUTPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "SFTP_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PRIVATE_KEY",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "SFTP_REMOTE_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "STOREFRONT_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_SCOPE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_API_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_DB",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_LAST_RUN_DEFAULT_ISO",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "WS_LISTENER_BASE_PATH",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "OPS_ALERT_EMAIL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "Questions_File_Check_Directory",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "Questions_File_Check_File_Filter",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "PP_PROCESSNAME",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_LOG_DATETIME",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_SOURCE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_DATATYPE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_PROCESS_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_PROCESS_STATUS",
+        "value": "0",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_DOMAIN",
+        "value": "",
+        "type": "id_String"
+      }
+    ],
+    "connector_counts": {
+      "COMPONENT_OK": 11,
+      "ITERATE": 4,
+      "FLOW": 10
+    },
+    "node_count": 25,
+    "connection_count": 25,
+    "isolated_nodes": [
+      "tKafkaOutput_Shape22"
+    ]
+  }
+}

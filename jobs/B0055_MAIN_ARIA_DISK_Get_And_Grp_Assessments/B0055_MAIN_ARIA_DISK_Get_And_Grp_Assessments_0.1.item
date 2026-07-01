@@ -1,0 +1,449 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:version="2.0" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" hide="false" name="Default">
+    <contextParameter comment="" internalId="_899c3ac14aa884d9af1b" name="ORDER_INPUT_DIR" prompt="ORDER_INPUT_DIR?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_7bcaefd5a41988b49808" name="ORDER_OUTPUT_DIR" prompt="ORDER_OUTPUT_DIR?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_dcfecd0087f2eebfb205" name="SFTP_HOST" prompt="SFTP_HOST?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_23b276ac3ab286937823" name="SFTP_PORT" prompt="SFTP_PORT?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_f02c4586b1f421b263de" name="SFTP_USER" prompt="SFTP_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_0ba32513c3798038cb73" name="SFTP_PRIVATE_KEY" prompt="SFTP_PRIVATE_KEY?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_9509664a4426b8c8f99c" name="SFTP_REMOTE_DIR" prompt="SFTP_REMOTE_DIR?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_d559e82dd268e0c17caf" name="STOREFRONT_BASE_URL" prompt="STOREFRONT_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_39b54962547e0dc44d81" name="STOREFRONT_OAUTH_CLIENT_ID" prompt="STOREFRONT_OAUTH_CLIENT_ID?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_018f4262ed5043f7a6f8" name="STOREFRONT_OAUTH_CLIENT_SECRET" prompt="STOREFRONT_OAUTH_CLIENT_SECRET?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_57dda65b1a9fb36c2743" name="STOREFRONT_OAUTH_TOKEN_URL" prompt="STOREFRONT_OAUTH_TOKEN_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_4596397e1f85d6ebb4bf" name="CRM_OAUTH_TOKEN_URL" prompt="CRM_OAUTH_TOKEN_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_97870d8262410e592a0a" name="CRM_CLIENT_ID" prompt="CRM_CLIENT_ID?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_57c8d073b2b9aa910efe" name="CRM_CLIENT_SECRET" prompt="CRM_CLIENT_SECRET?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_62d822c246f63f005bad" name="CRM_OAUTH_SCOPE" prompt="CRM_OAUTH_SCOPE?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_88299f151057487b41b0" name="CRM_API_BASE_URL" prompt="CRM_API_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_c8d6de3b82f910f0d82a" name="DW_POSTGRES_HOST" prompt="DW_POSTGRES_HOST?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_ddfcd45d45a6f456edc5" name="DW_POSTGRES_PORT" prompt="DW_POSTGRES_PORT?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_ab8d3bb897f24a807a80" name="DW_POSTGRES_DB" prompt="DW_POSTGRES_DB?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_686450a9d9eea523e426" name="DW_POSTGRES_USER" prompt="DW_POSTGRES_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_ab6643c4ad57487d4642" name="DW_POSTGRES_PASSWORD" prompt="DW_POSTGRES_PASSWORD?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_59faf796640dc6c692b6" name="CRM_LAST_RUN_DEFAULT_ISO" prompt="CRM_LAST_RUN_DEFAULT_ISO?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_a705779938fbc5505608" name="ERP_BASE_URL" prompt="ERP_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_1f9ccb0f69560f8157f8" name="ERP_BASIC_USER" prompt="ERP_BASIC_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_99709428fa592d5c65cb" name="ERP_BASIC_PASSWORD" prompt="ERP_BASIC_PASSWORD?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_7351e4b23e59859fb344" name="WS_LISTENER_BASE_PATH" prompt="WS_LISTENER_BASE_PATH?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_74a7c68e99e28d35b048" name="OPS_ALERT_EMAIL" prompt="OPS_ALERT_EMAIL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_1109cb9697fd0786a52d" name="Questions_File_Directory" prompt="Questions_File_Directory?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_d2077428d55d8a3e1650" name="Questions_File_File_Filter" prompt="Questions_File_File_Filter?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_aee120da7c49e48dc342" name="Check_Answers_File_Directory" prompt="Check_Answers_File_Directory?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_dd9e57b886e70880caf6" name="Check_Answers_File_File_Filter" prompt="Check_Answers_File_File_Filter?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_a8b4bd5f4f0158d180b5" name="Check_Summary_File_Directory" prompt="Check_Summary_File_Directory?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_5705cb8584b720621818" name="Check_Summary_File_File_Filter" prompt="Check_Summary_File_File_Filter?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_93da72d8609983e0be5d" name="Process_and_Archive_Summary_Directory" prompt="Process_and_Archive_Summary_Directory?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_e535bd43aab5ffe5f19d" name="Process_and_Archive_Summary_File_Filter" prompt="Process_and_Archive_Summary_File_Filter?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_f705d5cb2f755d93fdc0" name="Process_and_Archive_Answers_Directory" prompt="Process_and_Archive_Answers_Directory?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_0292cf7dade5f947b9cf" name="Process_and_Archive_Answers_File_Filter" prompt="Process_and_Archive_Answers_File_Filter?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_7d951301763378d096fb" name="PP_PROCESSNAME" prompt="PP_PROCESSNAME?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_30773f4d3309bf15ae6f" name="PP_LOG_DATETIME" prompt="PP_LOG_DATETIME?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_16c023507182e2055d87" name="PP_SOURCE" prompt="PP_SOURCE?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_c1e792c24fb1704066fa" name="PP_DATATYPE" prompt="PP_DATATYPE?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_744fb7dbb19762fa44c3" name="PP_PROCESS_ID" prompt="PP_PROCESS_ID?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_0dabae15f9a3adc0313c" name="PP_PROCESS_STATUS" prompt="PP_PROCESS_STATUS?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="0"/>
+    <contextParameter comment="" internalId="_ed8f87289c1a96ffcb0a" name="PP_DOMAIN" prompt="PP_DOMAIN?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  </context>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+    <elementParameter field="TEXT" name="REPOSITORY_CONNECTION_ID" value="" show="false"/>
+    <elementParameter field="CHECK" name="IMPLICITCONTEXT_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="STATANDLOG_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="TEXT" name="PARALLELIZE_UNIT_SIZE" value="25000"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+    <elementParameter field="RADIO" name="FROM_FILE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="RADIO" name="FROM_DATABASE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="FILE" name="IMPLICIT_TCONTEXTLOAD_FILE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="OVERRIDE_ENCODING_FLAG" value="false" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="OVERRIDE_ENCODING_IN_EXTRA" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="OVERRIDE_ENCODING_IN_EXTRA:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="TEXT" name="URL_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR_IMPLICIT_CONTEXT" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOAD_NEW_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="NOT_LOAD_OLD_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CHECK" name="PRINT_OPERATIONS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_ERROR" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_WARNINGS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_INFO" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_STATCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_LOGCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_METERCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_CONSOLE_FLAG" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_FILES_FLAG" value="false" show="false"/>
+    <elementParameter field="DIRECTORY" name="FILE_PATH" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_STATS" value="&quot;stats_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_LOGS" value="&quot;logs_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_METTER" value="&quot;meter_file.txt&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CHECK" name="ON_DATABASE_FLAG" value="false" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE" value="JDBCOutput" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION" value="ORACLE_12" show="false"/>
+    <elementParameter field="TEXT" name="URL" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_STATS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_LOGS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_METER" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_RUNTIME_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_WARNING" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_REALTIME_STATS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_HEADERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="HEADER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_IMPORT" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_FOOTERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="FOOTER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_IMPORT" value="" show="false"/>
+    <routinesParameter id="_ck4D8IMoEe6E_dV-i44Xlg" name="DataMasking"/>
+    <routinesParameter id="_csegwIMoEe6E_dV-i44Xlg" name="TalendString"/>
+    <routinesParameter id="_csB00IMoEe6E_dV-i44Xlg" name="Mathematical"/>
+    <routinesParameter id="_csOCEIMoEe6E_dV-i44Xlg" name="StringHandling"/>
+    <routinesParameter id="_crvg8IMoEe6E_dV-i44Xlg" name="DqStringHandling"/>
+    <routinesParameter id="_csGGQIMoEe6E_dV-i44Xlg" name="Numeric"/>
+    <routinesParameter id="_crcmAIMoEe6E_dV-i44Xlg" name="DataQualityDependencies"/>
+    <routinesParameter id="_csjZQIMoEe6E_dV-i44Xlg" name="TalendStringUtil"/>
+    <routinesParameter id="_crXtgIMoEe6E_dV-i44Xlg" name="DataQuality"/>
+    <routinesParameter id="_cr88UIMoEe6E_dV-i44Xlg" name="DataOperation"/>
+    <routinesParameter id="_csKXsIMoEe6E_dV-i44Xlg" name="Relational"/>
+    <routinesParameter id="_cr1AgIMoEe6E_dV-i44Xlg" name="DQTechnical"/>
+    <routinesParameter id="_cr4q4IMoEe6E_dV-i44Xlg" name="SQLike"/>
+    <routinesParameter id="_csZBMIMoEe6E_dV-i44Xlg" name="TalendDate"/>
+    <routinesParameter id="_csS6kIMoEe6E_dV-i44Xlg" name="TalendDataGenerator"/>
+  </parameters>
+
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="96" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_RemoveHeaderTrailer" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape16" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="&amp;&amp;" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="!row1.data.matches(&quot;(?s),*^#.*&quot;)" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_RemoveHeaderTrailer">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="96" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_RemoveHeaderTrailer_2" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape43" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="&amp;&amp;" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="!row1.data.matches(&quot;(?s),*^#.*&quot;)" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_RemoveHeaderTrailer_2">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="96" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_FileCheckProperties" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape124" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_SummaryFile_Check=&quot;&quot;;DPP_Answer_File_Check=&quot;&quot;;DPP_QuestionFile_Check=&quot;&quot;;PP_PROCESS_STATUS=&quot;0&quot;;PP_SOURCE=&quot;ARIA&quot;;PP_DATATYPE=&quot;0&quot;" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_FileCheckProperties">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tDie" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="96" posY="512">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDie_SuccessVariables" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape168" show="false"/>
+    <elementParameter field="TEXT" name="MESSAGE" value="&quot;Summary file not found&quot;" show="true"/>
+    <elementParameter field="TEXT" name="CODE" value="-1" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="PRIORITY" value="5" show="true"/>
+    <elementParameter field="CHECK" name="EXIT_JVM" value="false" show="true"/>
+    <metadata connector="FLOW" name="tDie_SuccessVariables">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileList" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="416" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileList_Shape133" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape133" show="false"/>
+    <elementParameter field="TEXT" name="DIRECTORY" value="context.Questions_File_Directory" show="true"/>
+    <elementParameter field="TEXT" name="FILEMASK" value="context.Questions_File_File_Filter" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="CASE_SENSITIVE" value="DEFAULT" show="true"/>
+    <elementParameter field="CHECK" name="GLOBEXPRESSIONS" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileList_Shape133">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="736" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape137" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape137" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="&amp;&amp;" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="!StringHandling.IS_EMPTY((String)globalMap.get(&quot;tFileList_Questions_CURRENT_FILEPATH&quot;))" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape137">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="736" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_QuestionProperties" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape135" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_QuestionFile_Check=&quot;FoundQuestionFile&quot;" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_QuestionProperties">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tDie" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDie_Shape131" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape131" show="false"/>
+    <elementParameter field="TEXT" name="MESSAGE" value="&quot;Questions file not found&quot;" show="true"/>
+    <elementParameter field="TEXT" name="CODE" value="-1" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="PRIORITY" value="5" show="true"/>
+    <elementParameter field="CHECK" name="EXIT_JVM" value="false" show="true"/>
+    <metadata connector="FLOW" name="tDie_Shape131">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileList" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileList_Shape120" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape120" show="false"/>
+    <elementParameter field="TEXT" name="DIRECTORY" value="context.Check_Summary_File_Directory" show="true"/>
+    <elementParameter field="TEXT" name="FILEMASK" value="context.Check_Summary_File_File_Filter" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="CASE_SENSITIVE" value="DEFAULT" show="true"/>
+    <elementParameter field="CHECK" name="GLOBEXPRESSIONS" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileList_Shape120">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1376" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape127" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape127" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="&amp;&amp;" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="!StringHandling.IS_EMPTY((String)globalMap.get(&quot;tFileList_Answers_CURRENT_FILEPATH&quot;))" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape127">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1376" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SummaryProperties" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape123" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_SummaryFile_Check=&quot;FoundSummaryFile&quot;;DPP_SummaryFileName=(String)globalMap.get(&quot;tFileList_Summary_CURRENT_FILE&quot;)" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_SummaryProperties">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileList" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1696" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileList_Shape183" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape183" show="false"/>
+    <elementParameter field="TEXT" name="DIRECTORY" value="context.Check_Answers_File_Directory" show="true"/>
+    <elementParameter field="TEXT" name="FILEMASK" value="context.Check_Answers_File_File_Filter" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="CASE_SENSITIVE" value="DEFAULT" show="true"/>
+    <elementParameter field="CHECK" name="GLOBEXPRESSIONS" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileList_Shape183">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="2016" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape119" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape119" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="&amp;&amp;" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="!StringHandling.IS_EMPTY((String)globalMap.get(&quot;tFileList_Summary_CURRENT_FILEPATH&quot;))" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape119">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2016" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SFTPAnswerProps" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape117" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_Answer_File_Check=&quot;FoundAnswerFile&quot;;DPP_AnsFileName=(String)globalMap.get(&quot;tFileList_Answers_CURRENT_FILE&quot;);DPP_SourceName=(String)globalMap.get(&quot;tFileList_Summary_CURRENT_FILE&quot;) + &quot;|&quot; + (String)globalMap.get(&quot;tFileList_Answers_CURRENT_FILE&quot;)" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_SFTPAnswerProps">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tDie" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="2336" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDie_Shape172" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape172" show="false"/>
+    <elementParameter field="TEXT" name="MESSAGE" value="&quot;Answers file not found&quot;" show="true"/>
+    <elementParameter field="TEXT" name="CODE" value="-1" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="PRIORITY" value="5" show="true"/>
+    <elementParameter field="CHECK" name="EXIT_JVM" value="false" show="true"/>
+    <metadata connector="FLOW" name="tDie_Shape172">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tParallelize" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2336" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tParallelize_Shape4" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape4" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="true" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="WAIT_FOR" value="ALL" show="true"/>
+    <metadata connector="FLOW" name="tParallelize_Shape4">
+      <column comment="" key="false" length="-1" name="currentFile" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileInputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2656" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_ProcessAndArchiveSummary" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape152" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="((String)globalMap.get(&quot;tFileList_Summary_CURRENT_FILEPATH&quot;))" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="HEADER" value="0" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\\n&quot;" show="true"/>
+    <elementParameter field="TEXT" name="FOOTER" value="0" show="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileInputDelimited_ProcessAndArchiveSummary">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileInputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2656" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_ProcessAndArchiveAnswers" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape156" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="((String)globalMap.get(&quot;tFileList_Answers_CURRENT_FILEPATH&quot;))" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="HEADER" value="0" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\\n&quot;" show="true"/>
+    <elementParameter field="TEXT" name="FOOTER" value="0" show="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileInputDelimited_ProcessAndArchiveAnswers">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2656" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SuccessVariables" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape179" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_ProcessingStep=&quot;55&quot;;DPP_ProcessStatus=&quot;1&quot;;DPP_ProcessMsg=&quot;ARIA Assessments processing completed.&quot;" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_SuccessVariables">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="2976" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape182" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape182" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="&amp;&amp;" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="!row1.data.matches(&quot;(?s),*^#.*&quot;)" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape182">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileInputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2976" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_Shape125" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape125" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="((String)globalMap.get(&quot;tFileList_Answers_CURRENT_FILEPATH&quot;))" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="HEADER" value="0" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\\n&quot;" show="true"/>
+    <elementParameter field="TEXT" name="FOOTER" value="0" show="true"/>
+    <metadata connector="FLOW" name="tFileInputDelimited_Shape125">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileInputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3296" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_SplitSummary" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape13" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="((String)globalMap.get(&quot;tFileList_Summary_CURRENT_FILEPATH&quot;))" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="HEADER" value="0" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\\n&quot;" show="true"/>
+    <elementParameter field="TEXT" name="FOOTER" value="0" show="true"/>
+    <elementParameter field="CHECK" name="SPLITRECORD" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileInputDelimited_SplitSummary">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileOutputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3296" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileOutputDelimited_DiskProperties" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape153" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="context.Process_and_Archive_Summary_Directory + &quot;/&quot; + (String)globalMap.get(&quot;tFileList_Summary_CURRENT_FILE&quot;)" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\\n&quot;" show="true"/>
+    <elementParameter field="CHECK" name="APPEND" value="false" show="true"/>
+    <elementParameter field="CHECK" name="INCLUDEHEADER" value="false" show="true"/>
+    <elementParameter field="CHECK" name="CREATE" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileOutputDelimited_DiskProperties">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tFileOutputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3296" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileOutputDelimited_DiskProperties_2" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape157" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="context.Process_and_Archive_Answers_Directory + &quot;/&quot; + (String)globalMap.get(&quot;tFileList_Answers_CURRENT_FILE&quot;)" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\\n&quot;" show="true"/>
+    <elementParameter field="CHECK" name="APPEND" value="false" show="true"/>
+    <elementParameter field="CHECK" name="INCLUDEHEADER" value="false" show="true"/>
+    <elementParameter field="CHECK" name="CREATE" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileOutputDelimited_DiskProperties_2">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tParallelize" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3616" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tParallelize_Shape61" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape61" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="true" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="WAIT_FOR" value="ALL" show="true"/>
+    <metadata connector="FLOW" name="tParallelize_Shape61">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tRunJob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3296" posY="512">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_Shape141" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape141" show="false"/>
+    <elementParameter field="PROCESS_TYPE" name="PROCESS" value="d52bb092-a57d-4499-9676-97ad806ff009" show="true"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true" show="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true" show="true"/>
+    <elementParameter field="CHECK" name="USE_INDEPENDENT_PROCESS" value="false" show="true"/>
+    <metadata connector="FLOW" name="tRunJob_Shape141">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <node componentName="tRunJob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3936" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_MemberValidation" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape62" show="false"/>
+    <elementParameter field="PROCESS_TYPE" name="PROCESS" value="d875070c-74e3-47a6-9fb8-e8deea7c36ef" show="true"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true" show="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true" show="true"/>
+    <elementParameter field="CHECK" name="USE_INDEPENDENT_PROCESS" value="false" show="true"/>
+    <metadata connector="FLOW" name="tRunJob_MemberValidation">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <connection connectorName="FLOW" label="2" lineStyle="0" metaname="tParallelize_Shape4" offsetLabelX="0" offsetLabelY="0" source="tParallelize_Shape4" target="tFileInputDelimited_ProcessAndArchiveSummary"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="FLOW" label="3" lineStyle="0" metaname="tParallelize_Shape4" offsetLabelX="0" offsetLabelY="0" source="tParallelize_Shape4" target="tFileInputDelimited_ProcessAndArchiveAnswers"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="3" show="false"/></connection><connection connectorName="COMPONENT_OK" label="4" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tParallelize_Shape4" target="tSetGlobalVar_SuccessVariables"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="4" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row4" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_SplitSummary" target="tParallelize_Shape61"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row4" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row5" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_Shape125" target="tRunJob_Shape141"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row5" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row6" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tParallelize_Shape61" target="tRunJob_MemberValidation"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row6" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row7" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_SFTPAnswerProps" target="tParallelize_Shape4"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row7" show="false"/></connection><connection connectorName="ITERATE" label="2" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape120" target="tFilterRow_Shape127"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="COMPONENT_OK" label="False" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape119" target="tDie_Shape172"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="False" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row10" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_SummaryProperties" target="tFileList_Shape183"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row10" show="false"/></connection><connection connectorName="FLOW" label="2" lineStyle="0" metaname="tFileInputDelimited_Shape125" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_Shape125" target="tFileOutputDelimited_DiskProperties_2"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="COMPONENT_OK" label="False" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape127" target="tDie_Shape172"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="False" show="false"/></connection><connection connectorName="ITERATE" label="2" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape133" target="tFilterRow_Shape137"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row14" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_QuestionProperties" target="tFileList_Shape120"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row14" show="false"/></connection><connection connectorName="COMPONENT_OK" label="False" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape137" target="tDie_Shape131"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="False" show="false"/></connection><connection connectorName="ITERATE" label="row16" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape133" target="tSetGlobalVar_QuestionProperties"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row16" show="false"/></connection><connection connectorName="ITERATE" label="row17" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape183" target="tSetGlobalVar_SFTPAnswerProps"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row17" show="false"/></connection><connection connectorName="ITERATE" label="row18" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape120" target="tSetGlobalVar_SummaryProperties"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row18" show="false"/></connection><connection connectorName="FLOW" label="row19" lineStyle="0" metaname="tFileInputDelimited_ProcessAndArchiveSummary" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_ProcessAndArchiveSummary" target="tFilterRow_Shape182"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row19" show="false"/></connection><connection connectorName="FLOW" label="row20" lineStyle="0" metaname="tFileInputDelimited_ProcessAndArchiveAnswers" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_ProcessAndArchiveAnswers" target="tFileInputDelimited_Shape125"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row20" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row21" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_FileCheckProperties" target="tFileList_Shape133"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row21" show="false"/></connection><connection connectorName="FLOW" label="1" lineStyle="0" metaname="tFilterRow_Shape182" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape182" target="tFileInputDelimited_SplitSummary"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="1" show="false"/></connection><connection connectorName="FLOW" label="2" lineStyle="0" metaname="tFilterRow_Shape182" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape182" target="tFileOutputDelimited_DiskProperties"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="ITERATE" label="2" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape183" target="tFilterRow_Shape119"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_RemoveHeaderTrailer" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_RemoveHeaderTrailer_2" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_FileCheckProperties" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tDie_SuccessVariables" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob></talendfile:ProcessType>

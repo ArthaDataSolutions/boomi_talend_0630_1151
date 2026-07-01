@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:version="2.0" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" hide="false" name="Default"/>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+    <elementParameter field="TEXT" name="REPOSITORY_CONNECTION_ID" value="" show="false"/>
+    <elementParameter field="CHECK" name="IMPLICITCONTEXT_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="STATANDLOG_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="TEXT" name="PARALLELIZE_UNIT_SIZE" value="25000"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+    <elementParameter field="RADIO" name="FROM_FILE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="RADIO" name="FROM_DATABASE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="FILE" name="IMPLICIT_TCONTEXTLOAD_FILE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="OVERRIDE_ENCODING_FLAG" value="false" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="OVERRIDE_ENCODING_IN_EXTRA" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="OVERRIDE_ENCODING_IN_EXTRA:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="TEXT" name="URL_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR_IMPLICIT_CONTEXT" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOAD_NEW_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="NOT_LOAD_OLD_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CHECK" name="PRINT_OPERATIONS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_ERROR" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_WARNINGS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_INFO" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_STATCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_LOGCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_METERCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_CONSOLE_FLAG" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_FILES_FLAG" value="false" show="false"/>
+    <elementParameter field="DIRECTORY" name="FILE_PATH" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_STATS" value="&quot;stats_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_LOGS" value="&quot;logs_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_METTER" value="&quot;meter_file.txt&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CHECK" name="ON_DATABASE_FLAG" value="false" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE" value="JDBCOutput" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION" value="ORACLE_12" show="false"/>
+    <elementParameter field="TEXT" name="URL" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_STATS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_LOGS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_METER" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_RUNTIME_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_WARNING" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_REALTIME_STATS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_HEADERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="HEADER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_IMPORT" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_FOOTERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="FOOTER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_IMPORT" value="" show="false"/>
+    <routinesParameter id="_ck4D8IMoEe6E_dV-i44Xlg" name="DataMasking"/>
+    <routinesParameter id="_csegwIMoEe6E_dV-i44Xlg" name="TalendString"/>
+    <routinesParameter id="_csB00IMoEe6E_dV-i44Xlg" name="Mathematical"/>
+    <routinesParameter id="_csOCEIMoEe6E_dV-i44Xlg" name="StringHandling"/>
+    <routinesParameter id="_crvg8IMoEe6E_dV-i44Xlg" name="DqStringHandling"/>
+    <routinesParameter id="_csGGQIMoEe6E_dV-i44Xlg" name="Numeric"/>
+    <routinesParameter id="_crcmAIMoEe6E_dV-i44Xlg" name="DataQualityDependencies"/>
+    <routinesParameter id="_csjZQIMoEe6E_dV-i44Xlg" name="TalendStringUtil"/>
+    <routinesParameter id="_crXtgIMoEe6E_dV-i44Xlg" name="DataQuality"/>
+    <routinesParameter id="_cr88UIMoEe6E_dV-i44Xlg" name="DataOperation"/>
+    <routinesParameter id="_csKXsIMoEe6E_dV-i44Xlg" name="Relational"/>
+    <routinesParameter id="_cr1AgIMoEe6E_dV-i44Xlg" name="DQTechnical"/>
+    <routinesParameter id="_cr4q4IMoEe6E_dV-i44Xlg" name="SQLike"/>
+    <routinesParameter id="_csZBMIMoEe6E_dV-i44Xlg" name="TalendDate"/>
+    <routinesParameter id="_csS6kIMoEe6E_dV-i44Xlg" name="TalendDataGenerator"/>
+  </parameters>
+  <node componentName="tFileInputJSON" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="96" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputJSON_1" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="&quot;start|parse_json&quot;" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="&quot;./input&quot;" show="true"/>
+    <elementParameter field="CHECK" name="READ_BY_JSONPATH" value="true" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="JSON_PATH_VERSION" value="JSONPath" show="true"/>
+    <elementParameter field="TEXT" name="LOOP_QUERY" value="&quot;$.lineItems[*]&quot;" show="true"/>
+    <elementParameter field="CHECK" name="USE_LOOP_AS_ROOT" value="true" show="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shapes: 'Read JSON file from disk' + 'Parse JSON string to dict'.&#10;Configured as Talend JSON reader. Manual review needed for directory/file mask (*.json) iteration semantics in target runtime.&#10;" show="false"/>
+    <metadata connector="FLOW" name="tFileInputJSON_1">
+      <column comment="" key="false" length="-1" name="invoiceId" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="customerName" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="invoiceTotal" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="currency" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="sku" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="qty" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="unitPrice" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="352" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="map_to_xml" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Convert dict to XML'.&#10;tMap prepares flattened invoice header and line item fields for XML generation.&#10;" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="" key="false" length="-1" name="invoiceId" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="customerName" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="invoiceTotal" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="currency" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="sku" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="qty" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="unitPrice" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="invoiceId" expression="row1.invoiceId" type="id_String" nullable="true"/>
+        <mapperTableEntries name="customerName" expression="row1.customerName" type="id_String" nullable="true"/>
+        <mapperTableEntries name="invoiceTotal" expression="row1.invoiceTotal" type="id_String" nullable="true"/>
+        <mapperTableEntries name="currency" expression="row1.currency" type="id_String" nullable="true"/>
+        <mapperTableEntries name="sku" expression="row1.sku" type="id_String" nullable="true"/>
+        <mapperTableEntries name="qty" expression="row1.qty" type="id_String" nullable="true"/>
+        <mapperTableEntries name="unitPrice" expression="row1.unitPrice" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row1" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="invoiceId" type="id_String" nullable="true"/>
+        <mapperTableEntries name="customerName" type="id_String" nullable="true"/>
+        <mapperTableEntries name="invoiceTotal" type="id_String" nullable="true"/>
+        <mapperTableEntries name="currency" type="id_String" nullable="true"/>
+        <mapperTableEntries name="sku" type="id_String" nullable="true"/>
+        <mapperTableEntries name="qty" type="id_String" nullable="true"/>
+        <mapperTableEntries name="unitPrice" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tWriteXMLField" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="576" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tWriteXMLField_1" show="false"/>
+    <elementParameter field="TEXT" name="ROOT_TAG" value="Invoice" show="true"/>
+    <elementParameter field="TEXT" name="ROW_TAG" value="Line" show="true"/>
+    <elementParameter field="TEXT" name="OUTPUT_COLUMN" value="xml_out" show="true"/>
+    <elementParameter field="TEXT" name="GROUP_BY" value="invoiceId" show="true"/>
+    <elementParameter field="TEXT" name="MAPPING" value="&quot;Invoice/InvoiceId from invoiceId; Invoice/Customer from customerName; Invoice/Total text from invoiceTotal; Invoice/Total/@currency from currency; Invoice/Lines/Line/@sku from sku; Invoice/Lines/Line/@qty from qty; Invoice/Lines/Line/@unitPrice from unitPrice&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Generates XML field approximating the Boomi XML target structure with repeated Line elements grouped by invoiceId.&#10;Manual validation recommended for exact XML tree/editor configuration.&#10;" show="false"/>
+    <metadata connector="FLOW" name="tWriteXMLField_1">
+      <column comment="" key="false" length="-1" name="invoiceId" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="customerName" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="invoiceTotal" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="currency" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="sku" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="qty" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="unitPrice" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="xml_out" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tLogRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="800" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tLogRow_1" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="print_output" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="MODE" value="Basic" show="true"/>
+    <elementParameter field="CHECK" name="PRINT_HEADER" value="false" show="true"/>
+    <elementParameter field="CHECK" name="PRINT_UNIQUE_NAME" value="false" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Print XML to stdout'.&#10;Prints the generated XML field to console/log.&#10;" show="false"/>
+    <metadata connector="FLOW" name="tLogRow_1">
+      <column comment="" key="false" length="-1" name="invoiceId" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="customerName" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="invoiceTotal" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="currency" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="sku" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="qty" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="unitPrice" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="xml_out" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" source="tMap_1" target="tLogRow_1"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="out1" show="false"/></connection><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputJSON_1" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tWriteXMLField_1" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob></talendfile:ProcessType>

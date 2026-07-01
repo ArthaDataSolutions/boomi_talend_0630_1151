@@ -1,0 +1,406 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:version="2.0" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" hide="false" name="Default">
+    <contextParameter comment="" internalId="_23ab0a6009bd9d519fca" name="ORDER_INPUT_DIR" prompt="ORDER_INPUT_DIR?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_0691301690d61b08ae54" name="ORDER_OUTPUT_DIR" prompt="ORDER_OUTPUT_DIR?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_697fa5fbddf9f50ca168" name="SFTP_HOST" prompt="SFTP_HOST?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_baf5212fe615cff67fc9" name="SFTP_PORT" prompt="SFTP_PORT?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_61733e73946edf4a2c38" name="SFTP_USER" prompt="SFTP_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_065457db131f26e60bed" name="SFTP_PRIVATE_KEY" prompt="SFTP_PRIVATE_KEY?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_5b5896ee07b517cf6362" name="SFTP_REMOTE_DIR" prompt="SFTP_REMOTE_DIR?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_b3e760d12f2c1790424a" name="STOREFRONT_BASE_URL" prompt="STOREFRONT_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_3b76bbcb7fffc126a2e7" name="STOREFRONT_OAUTH_CLIENT_ID" prompt="STOREFRONT_OAUTH_CLIENT_ID?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_edc4c81677bf5b2f7ecd" name="STOREFRONT_OAUTH_CLIENT_SECRET" prompt="STOREFRONT_OAUTH_CLIENT_SECRET?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_04e2aa938073a0791754" name="STOREFRONT_OAUTH_TOKEN_URL" prompt="STOREFRONT_OAUTH_TOKEN_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_83159da15259c89875fa" name="CRM_OAUTH_TOKEN_URL" prompt="CRM_OAUTH_TOKEN_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_8b019236006c40a6fe88" name="CRM_CLIENT_ID" prompt="CRM_CLIENT_ID?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_f68b91c6999c30d9f773" name="CRM_CLIENT_SECRET" prompt="CRM_CLIENT_SECRET?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_f64abd398d3795fd0b99" name="CRM_OAUTH_SCOPE" prompt="CRM_OAUTH_SCOPE?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_2e00e12aab7a3a905947" name="CRM_API_BASE_URL" prompt="CRM_API_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_c3099e5590323b2e9f24" name="DW_POSTGRES_HOST" prompt="DW_POSTGRES_HOST?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_0541e66fef9869cbcc79" name="DW_POSTGRES_PORT" prompt="DW_POSTGRES_PORT?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_a48403a67474ead674e9" name="DW_POSTGRES_DB" prompt="DW_POSTGRES_DB?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_6dc688e717ed3fcc3f23" name="DW_POSTGRES_USER" prompt="DW_POSTGRES_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_d512743b57f640ea277a" name="DW_POSTGRES_PASSWORD" prompt="DW_POSTGRES_PASSWORD?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_a42602c722e0d23e109d" name="CRM_LAST_RUN_DEFAULT_ISO" prompt="CRM_LAST_RUN_DEFAULT_ISO?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_32347fe6cca63be1d029" name="ERP_BASE_URL" prompt="ERP_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_ec686e9f1de0fb75125f" name="ERP_BASIC_USER" prompt="ERP_BASIC_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_b39010466644b482325c" name="ERP_BASIC_PASSWORD" prompt="ERP_BASIC_PASSWORD?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_a2a48fd3230a77484002" name="WS_LISTENER_BASE_PATH" prompt="WS_LISTENER_BASE_PATH?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_36ee18166965d8a95e3c" name="OPS_ALERT_EMAIL" prompt="OPS_ALERT_EMAIL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_df46d60b4edd0d9f471e" name="Questions_File_Check_Directory" prompt="Questions_File_Check_Directory?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value=""/>
+    <contextParameter comment="" internalId="_cd3861934cf06c09f999" name="Questions_File_Check_File_Filter" prompt="Questions_File_Check_File_Filter?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_1ef895b4d80eb8b23c28" name="PP_PROCESSNAME" prompt="PP_PROCESSNAME?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_a96c45bac286fecb121e" name="PP_LOG_DATETIME" prompt="PP_LOG_DATETIME?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_e56087122db7e7a1aa64" name="PP_SOURCE" prompt="PP_SOURCE?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_515de0dcefd48bc5bc5a" name="PP_DATATYPE" prompt="PP_DATATYPE?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_864ae6bf6162a3de2c79" name="PP_PROCESS_ID" prompt="PP_PROCESS_ID?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_f3e6f6b079eed8a7f77e" name="PP_PROCESS_STATUS" prompt="PP_PROCESS_STATUS?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="0"/>
+    <contextParameter comment="" internalId="_4ab11921745389a8f8fe" name="PP_DOMAIN" prompt="PP_DOMAIN?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  </context>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+    <elementParameter field="TEXT" name="REPOSITORY_CONNECTION_ID" value="" show="false"/>
+    <elementParameter field="CHECK" name="IMPLICITCONTEXT_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="STATANDLOG_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="TEXT" name="PARALLELIZE_UNIT_SIZE" value="25000"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+    <elementParameter field="RADIO" name="FROM_FILE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="RADIO" name="FROM_DATABASE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="FILE" name="IMPLICIT_TCONTEXTLOAD_FILE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="OVERRIDE_ENCODING_FLAG" value="false" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="OVERRIDE_ENCODING_IN_EXTRA" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="OVERRIDE_ENCODING_IN_EXTRA:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="TEXT" name="URL_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR_IMPLICIT_CONTEXT" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOAD_NEW_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="NOT_LOAD_OLD_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CHECK" name="PRINT_OPERATIONS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_ERROR" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_WARNINGS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_INFO" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_STATCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_LOGCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_METERCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_CONSOLE_FLAG" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_FILES_FLAG" value="false" show="false"/>
+    <elementParameter field="DIRECTORY" name="FILE_PATH" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_STATS" value="&quot;stats_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_LOGS" value="&quot;logs_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_METTER" value="&quot;meter_file.txt&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CHECK" name="ON_DATABASE_FLAG" value="false" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE" value="JDBCOutput" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION" value="ORACLE_12" show="false"/>
+    <elementParameter field="TEXT" name="URL" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_STATS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_LOGS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_METER" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_RUNTIME_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_WARNING" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_REALTIME_STATS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_HEADERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="HEADER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_IMPORT" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_FOOTERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="FOOTER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_IMPORT" value="" show="false"/>
+    <routinesParameter id="_ck4D8IMoEe6E_dV-i44Xlg" name="DataMasking"/>
+    <routinesParameter id="_csegwIMoEe6E_dV-i44Xlg" name="TalendString"/>
+    <routinesParameter id="_csB00IMoEe6E_dV-i44Xlg" name="Mathematical"/>
+    <routinesParameter id="_csOCEIMoEe6E_dV-i44Xlg" name="StringHandling"/>
+    <routinesParameter id="_crvg8IMoEe6E_dV-i44Xlg" name="DqStringHandling"/>
+    <routinesParameter id="_csGGQIMoEe6E_dV-i44Xlg" name="Numeric"/>
+    <routinesParameter id="_crcmAIMoEe6E_dV-i44Xlg" name="DataQualityDependencies"/>
+    <routinesParameter id="_csjZQIMoEe6E_dV-i44Xlg" name="TalendStringUtil"/>
+    <routinesParameter id="_crXtgIMoEe6E_dV-i44Xlg" name="DataQuality"/>
+    <routinesParameter id="_cr88UIMoEe6E_dV-i44Xlg" name="DataOperation"/>
+    <routinesParameter id="_csKXsIMoEe6E_dV-i44Xlg" name="Relational"/>
+    <routinesParameter id="_cr1AgIMoEe6E_dV-i44Xlg" name="DQTechnical"/>
+    <routinesParameter id="_cr4q4IMoEe6E_dV-i44Xlg" name="SQLike"/>
+    <routinesParameter id="_csZBMIMoEe6E_dV-i44Xlg" name="TalendDate"/>
+    <routinesParameter id="_csS6kIMoEe6E_dV-i44Xlg" name="TalendDataGenerator"/>
+  </parameters>
+  <node componentName="tMomInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="96" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMomInput_Shape1" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape1" show="false"/>
+    <elementParameter field="TEXT" name="FROM" value="&quot;context.PP_SOURCE&quot;" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="MSGTYPE" value="Queue" show="true"/>
+    <elementParameter field="CHECK" name="KEEPLISTENING" value="true" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="MESSAGE_BODY_TYPE" value="Text" show="true"/>
+    <elementParameter field="TEXT" name="QUEUE" value="&quot;context.PP_SOURCE&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'shape1'  type=start&#10;TODO: Review and complete component configuration.&#10;&#10;connectorType: queue&#10;actionType: Listen&#10;connectionId: 88144f5e-4223-413d-86cf-1dfe793d5e00&#10;operationId: a7e3de7d-5eb7-4618-bf97-0cce92f88a51" show="false"/>
+    <metadata connector="FLOW" name="tMomInput_Shape1">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tKafkaOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="96" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tKafkaOutput_Shape22" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape22" show="false"/>
+    <elementParameter field="TEXT" name="BROKER_LIST" value="&quot;context.CRM_API_BASE_URL&quot;" show="true"/>
+    <elementParameter field="TEXT" name="KAFKA_TOPIC" value="&quot;ESB.Assessments.Aria.Error&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'shape22'  type=connectoraction&#10;TODO: Review and complete component configuration.&#10;&#10;connectorType: kafka&#10;actionType: PRODUCE&#10;connectionId: f4caf140-0f97-40fb-82cd-f5ecce08b66e&#10;operationId: 00730d2b-60d3-4fbe-90bd-45d5af618a1a" show="false"/>
+    <metadata connector="FLOW" name="tKafkaOutput_Shape22">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="416" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_InitializeContext" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape72" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="PP_PROCESSNAME=context.PP_PROCESSNAME;PP_LOG_DATETIME=TalendDate.formatDate(&quot;yyyy-MM-dd HH:mm:ss.SSS&quot;, TalendDate.getCurrentDate());PP_SOURCE=context.PP_SOURCE;PP_DATATYPE=context.PP_DATATYPE;PP_PROCESS_ID=TalendString.getAsciiRandomString(10);PP_PROCESS_STATUS=&quot;0&quot;;PP_DOMAIN=context.PP_DOMAIN;DPP_EXEC=TalendString.getAsciiRandomString(10);DPP_TOTALRECORDSCOUNT=&quot;0&quot;;DDP_PROCESS_ID=TalendString.getAsciiRandomString(10);DDP_UUID_UniqKey=TalendString.getAsciiRandomString(10);DDP_PROCESS_NAME=context.PP_PROCESSNAME;DPP_TopicName=context.PP_SOURCE;DPP_SourceName=&quot;AQ - &quot;+context.PP_SOURCE;DPP_ProcessName=context.PP_PROCESSNAME;DPP_Datatype=context.PP_DATATYPE;DPP_Source=context.PP_SOURCE;DPP_ProcessId=TalendString.getAsciiRandomString(10);DPP_CorrelationKey=TalendString.getAsciiRandomString(10);DPP_COMPONENT_ID=TalendString.getAsciiRandomString(10)" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Initialize context'  type=documentproperties&#10;TODO: Review and complete component configuration." show="false"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_InitializeContext">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tFileList" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1376" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileList_Shape5" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape5" show="false"/>
+    <elementParameter field="TEXT" name="DIRECTORY" value="&quot;context.Questions_File_Check_Directory&quot;" show="true"/>
+    <elementParameter field="TEXT" name="FILEMASK" value="&quot;context.Questions_File_Check_File_Filter&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'shape5' type=branch / questions file check path" show="false"/>
+    <metadata connector="FLOW" name="tFileList_Shape5">
+      <column comment="" key="false" length="-1" name="current_file" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tParallelize" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tParallelize_Shape3" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape3" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="WAIT_FOR" value="All" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'shape3' type=flowcontrol" show="false"/>
+    <metadata connector="FLOW" name="tParallelize_Shape3">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SetQuestionsFileExistsFlag" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape34" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="dpp_QuestionsFileCheck=&quot;true&quot;" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_SetQuestionsFileExistsFlag">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tDie" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1376" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDie_Shape30" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape30" show="false"/>
+    <elementParameter field="TEXT" name="MESSAGE" value="((String)globalMap.get(&quot;ERROR_MESSAGE&quot;))" show="true"/>
+    <metadata connector="FLOW" name="tDie_Shape30">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tRunJob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1696" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_Shape9" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape9" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS" value="&quot;b70cc1ab_af5f_4771_bcf7_8ec66495474b&quot;" show="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true" show="true"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true" show="true"/>
+    <metadata connector="FLOW" name="tRunJob_Shape9">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1696" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape71" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape71" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="AND" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape71">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape57" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape57" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="AND" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="String.valueOf(globalMap.get(&quot;dpp_QuestionsFileCheck&quot;)).equals(&quot;true&quot;)" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape57">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="2016" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_CombineItemArrays" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape15" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="data" expression="shape3.data" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="shape3" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="data" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tWarn" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2016" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tWarn_Shape31" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape31" show="false"/>
+    <elementParameter field="TEXT" name="MESSAGE" value="&quot;An error has occurred during canonical mapping.&quot;" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="PRIORITY" value="ERROR" show="true"/>
+    <metadata connector="FLOW" name="tWarn_Shape31">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2016" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_Failurevariables" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape70" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_RecordCount=&quot;1&quot;;DPP_CorrelationKey=String.valueOf(globalMap.get(&quot;DPP_ProcessId&quot;));DPP_SourceType=&quot;Atom Queue&quot;;DPP_ProcessingStep=&quot;54&quot;;DPP_ProcessStatus=&quot;-1&quot;;DPP_ProcessMsg=&quot;Failed to Process ARIA Assessment for assessment number - &quot;+String.valueOf(globalMap.get(&quot;DDP_UUID_UniqKey&quot;))" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_Failurevariables">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="2336" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_Shape21" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape21" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="data" expression="row6.data" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row6" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="data" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tKafkaOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2336" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tKafkaOutput_Shape45" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape45" show="false"/>
+    <elementParameter field="TEXT" name="BROKER_LIST" value="&quot;context.CRM_API_BASE_URL&quot;" show="true"/>
+    <elementParameter field="TEXT" name="KAFKA_TOPIC" value="&quot;ESB.Assessments.Aria.Error&quot;" show="true"/>
+    <metadata connector="FLOW" name="tKafkaOutput_Shape45">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tRunJob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="2336" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_SendJSONMessageForDashboard" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape68" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS" value="&quot;BXXXX_Common_Process_Route_MLA_Logging&quot;" show="true"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true" show="true"/>
+    <metadata connector="FLOW" name="tRunJob_SendJSONMessageForDashboard">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tFileInputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="512">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_SplitQuestions" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape12" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="((String)globalMap.get(&quot;tFileList_QuestionsFileCheck_CURRENT_FILEPATH&quot;))" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;|&quot;" show="true"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\n&quot;" show="true"/>
+    <elementParameter field="TEXT" name="HEADER" value="&quot;1&quot;" show="true"/>
+    <elementParameter field="CHECK" name="REMOVE_EMPTY_ROW" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFileInputDelimited_SplitQuestions">
+      <column comment="" key="false" length="-1" name="DomainSequence" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="QuestionNumber" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="QuestionText" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="2656" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_RemoveNulls" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape23" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="data" expression="row8.data" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row8" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="data" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tHashOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1376" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashOutput_Shape14" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape14" show="false"/>
+    <elementParameter field="CHECK" name="LINK_WITH" value="false" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="DATA_WRITE_MODEL" value="MEMORY" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="KEYS_MANAGEMENT" value="KEEP_ALL" show="true"/>
+    <elementParameter field="CHECK" name="APPEND" value="true" show="true"/>
+    <metadata connector="FLOW" name="tHashOutput_Shape14">
+      <column comment="" key="false" length="-1" name="DomainSequence" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="QuestionNumber" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="QuestionText" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="2976" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_Shape20" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape20" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="data" expression="row9.data" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row9" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="data" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="3296" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_Shape26" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape26" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="AND" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="true" show="true"/>
+    <metadata connector="FLOW" name="tFilterRow_Shape26">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tHashOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3616" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashOutput_Shape27" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape27" show="false"/>
+    <elementParameter field="CHECK" name="LINK_WITH" value="false" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="DATA_WRITE_MODEL" value="MEMORY" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="KEYS_MANAGEMENT" value="KEEP_ALL" show="true"/>
+    <elementParameter field="CHECK" name="APPEND" value="true" show="true"/>
+    <metadata connector="FLOW" name="tHashOutput_Shape27">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMomOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3616" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMomOutput_Shape73" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape73" show="false"/>
+    <elementParameter field="TEXT" name="TO" value="&quot;context.PP_SOURCE&quot;" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="MSGTYPE" value="Queue" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="MESSAGE_BODY_TYPE" value="Text" show="true"/>
+    <elementParameter field="TEXT" name="QUEUE" value="&quot;context.PP_SOURCE&quot;" show="true"/>
+    <metadata connector="FLOW" name="tMomOutput_Shape73">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3616" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SuccessVariables" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape65" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="DPP_RecordCount=&quot;1&quot;;DPP_CorrelationKey=String.valueOf(globalMap.get(&quot;DPP_ProcessId&quot;));DPP_SourceType=&quot;Atom Queue&quot;;DPP_ProcessingStep=&quot;55&quot;;DPP_ProcessStatus=&quot;1&quot;;DPP_ProcessMsg=&quot;ARIA Assessment published to Kafka for assessment number - &quot;+String.valueOf(globalMap.get(&quot;DDP_UUID_UniqKey&quot;))" show="true"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_SuccessVariables">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tRunJob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="3936" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_SendJSONMessageForDashboard_2" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="shape67" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS" value="&quot;BXXXX_Common_Process_Route_MLA_Logging&quot;" show="true"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true" show="true"/>
+    <metadata connector="FLOW" name="tRunJob_SendJSONMessageForDashboard_2">
+      <column comment="" key="false" length="-1" name="data" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <connection connectorName="COMPONENT_OK" label="row1" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tMomInput_Shape1" target="tSetGlobalVar_InitializeContext"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row1" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row2" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tParallelize_Shape3" target="tDie_Shape30"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row2" show="false"/></connection><connection connectorName="ITERATE" label="2" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape5" target="tParallelize_Shape3"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="FLOW" label="shape3" lineStyle="0" metaname="tRunJob_Shape9" offsetLabelX="0" offsetLabelY="0" source="tRunJob_Shape9" target="tMap_CombineItemArrays"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="shape3" show="false"/></connection><connection connectorName="FLOW" label="row5" lineStyle="0" metaname="tFileInputDelimited_SplitQuestions" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_SplitQuestions" target="tHashOutput_Shape14"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row5" show="false"/></connection><connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" source="tMap_CombineItemArrays" target="tMap_Shape21"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="out1" show="false"/></connection><connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" source="tMap_Shape20" target="tFilterRow_Shape26"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="out1" show="false"/></connection><connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" source="tMap_Shape21" target="tMap_RemoveNulls"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="out1" show="false"/></connection><connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" source="tMap_RemoveNulls" target="tMap_Shape20"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="out1" show="false"/></connection><connection connectorName="FLOW" label="1" lineStyle="0" metaname="tFilterRow_Shape26" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape26" target="tHashOutput_Shape27"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="1" show="false"/></connection><connection connectorName="FLOW" label="2" lineStyle="0" metaname="tFilterRow_Shape26" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape26" target="tMomOutput_Shape73"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="COMPONENT_OK" label="3" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape26" target="tSetGlobalVar_SuccessVariables"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="3" show="false"/></connection><connection connectorName="COMPONENT_OK" label="Try" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tDie_Shape30" target="tRunJob_Shape9"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="Try" show="false"/></connection><connection connectorName="FLOW" label="Catch" lineStyle="0" metaname="tDie_Shape30" offsetLabelX="0" offsetLabelY="0" source="tDie_Shape30" target="tFilterRow_Shape71"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="Catch" show="false"/></connection><connection connectorName="FLOW" label="row15" lineStyle="0" metaname="tWarn_Shape31" offsetLabelX="0" offsetLabelY="0" source="tWarn_Shape31" target="tKafkaOutput_Shape45"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row15" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row16" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_SetQuestionsFileExistsFlag" target="tFileList_Shape5"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row16" show="false"/></connection><connection connectorName="ITERATE" label="row17" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape5" target="tFileInputDelimited_SplitQuestions"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row17" show="false"/></connection><connection connectorName="COMPONENT_OK" label="True" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape57" target="tFileList_Shape5"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="True" show="false"/></connection><connection connectorName="ITERATE" label="row19" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape5" target="tFilterRow_Shape57"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row19" show="false"/></connection><connection connectorName="ITERATE" label="row20" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFileList_Shape5" target="tSetGlobalVar_SetQuestionsFileExistsFlag"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row20" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row21" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_SuccessVariables" target="tRunJob_SendJSONMessageForDashboard_2"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row21" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row22" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_Failurevariables" target="tRunJob_SendJSONMessageForDashboard"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row22" show="false"/></connection><connection connectorName="COMPONENT_OK" label="1" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape71" target="tWarn_Shape31"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="1" show="false"/></connection><connection connectorName="COMPONENT_OK" label="2" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_Shape71" target="tSetGlobalVar_Failurevariables"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="2" show="false"/></connection><connection connectorName="COMPONENT_OK" label="row25" lineStyle="0" metaname="" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_InitializeContext" target="tFileList_Shape5"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row25" show="false"/></connection><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tMomInput_Shape1" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tKafkaOutput_Shape22" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob></talendfile:ProcessType>

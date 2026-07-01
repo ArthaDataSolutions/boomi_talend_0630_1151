@@ -1,0 +1,805 @@
+{
+  "job_name": "B0055_MAIN_ARIA_DISK_Get_And_Grp_Assessments",
+  "analyzer": {
+    "process_description": "",
+    "functional_steps": [],
+    "config_values": {},
+    "external_refs": [],
+    "complexity_notes": [],
+    "migration_risks": [],
+    "shape_count": 63,
+    "connection_count": 58
+  },
+  "designer": {
+    "summary": "Talend design centers on native file orchestration and runtime-variable components: tSetGlobalVar for Boomi dynamic/process/document property stamping, tFileList for disk Get operations used as file discovery/checks, tFileInputDelimited for actual file ingestion and Boomi split-document behavior, tFilterRow for regex/equality decisions, tRunJob for subprocess calls, tParallelize for Boomi branch/flowcontrol concurrency, tFileOutputDelimited for archive writes, and tDie for notify/exception failure branches. For the two unmapped dataprocess shapes, dedicated Talend components were inferred as tFileInputDelimited because their semantics are document splitting into line/profile records and KB evidence for this exact job family shows file-input components named for the summary and answers processing paths.",
+    "planned_components": [
+      {
+        "boomi_shape_name": "**File Check Properties** + Initialize context",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_InitializeContext\"",
+          "VARIABLES": "\"DPP_SummaryFile_Check=\\\"\\\";DPP_Answer_File_Check=\\\"\\\";DPP_QuestionFile_Check=\\\"\\\";PP_PROCESS_STATUS=\\\"0\\\";PP_SOURCE=\\\"ARIA\\\";PP_DATATYPE=\\\"0\\\"\""
+        },
+        "rationale": "Boomi document/process property initialization maps to Talend runtime globals, not row transformation. Per migration guidance, Dynamic Process Properties become globalMap/runtime variables, while fixed environment values belong in context. tSetGlobalVar is already evidenced in the KB and specifically appears in the example source job for this migration family."
+      },
+      {
+        "boomi_shape_name": "Questions file check/get",
+        "boomi_shape_type": "branch + connectoraction(disk Get)",
+        "talend_component": "tFileList",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileList_Questions\"",
+          "DIRECTORY": "\"context.Questions_File_Directory\"",
+          "FILEMASK": "\"context.Questions_File_File_Filter\"",
+          "CASE_SENSITIVE": "\"DEFAULT\"",
+          "GLOBEXPRESSIONS": "\"true\""
+        },
+        "rationale": "Boomi Disk Get used here as a file-existence/listing check is better represented by Talend's file iterator. tFileList is confirmed by KB and is the native Talend component for scanning a directory by mask and exposing matching files to downstream processing."
+      },
+      {
+        "boomi_shape_name": "**Question Properties**",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_QuestionProps\"",
+          "VARIABLES": "\"DPP_QuestionFile_Check=\\\"FoundQuestionFile\\\"\""
+        },
+        "rationale": "This shape only stamps a process-level flag after the question file is found. That is a direct fit for tSetGlobalVar."
+      },
+      {
+        "boomi_shape_name": "Question file found?",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_QuestionFound\"",
+          "USE_ADVANCED": "\"true\"",
+          "ADVANCED_COND": "\"!StringHandling.IS_EMPTY((String)globalMap.get(\\\"tFileList_Questions_CURRENT_FILEPATH\\\"))\""
+        },
+        "rationale": "Boomi decision checks whether the prior file check succeeded. In Talend this is a row/flow filter condition; tFilterRow is the documented native filter component."
+      },
+      {
+        "boomi_shape_name": "Questions file not found alert path",
+        "boomi_shape_type": "notify + exception + branch + documentproperties + processroute",
+        "talend_component": "tDie",
+        "parameters": {
+          "UNIQUE_NAME": "\"tDie_QuestionMissing\"",
+          "MESSAGE": "\"\\\"Questions file not found\\\"\"",
+          "CODE": "\"-1\"",
+          "PRIORITY": "\"5\"",
+          "EXIT_JVM": "\"false\""
+        },
+        "rationale": "Boomi notify/exception/logging branch is an error-handling path. Talend guidance says such branches should use error-handling components rather than ordinary row flow. tDie is confirmed in KB and is the closest dedicated component for raising the failure after any optional logging/global variable updates."
+      },
+      {
+        "boomi_shape_name": "Summary file check/get",
+        "boomi_shape_type": "branch + connectoraction(disk Get)",
+        "talend_component": "tFileList",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileList_Summary\"",
+          "DIRECTORY": "\"context.Check_Summary_File_Directory\"",
+          "FILEMASK": "\"context.Check_Summary_File_File_Filter\"",
+          "CASE_SENSITIVE": "\"DEFAULT\"",
+          "GLOBEXPRESSIONS": "\"true\""
+        },
+        "rationale": "Same pattern as the question file check: native Talend file iteration/listing is the right equivalent for a disk Get used to detect and fetch matching files."
+      },
+      {
+        "boomi_shape_name": "**Summary Properties**",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_SummaryProps\"",
+          "VARIABLES": "\"DPP_SummaryFile_Check=\\\"FoundSummaryFile\\\";DPP_SummaryFileName=(String)globalMap.get(\\\"tFileList_Summary_CURRENT_FILE\\\")\""
+        },
+        "rationale": "This shape stores a found-flag and tracked filename into process scope. That maps naturally to Talend global variables via tSetGlobalVar."
+      },
+      {
+        "boomi_shape_name": "Summary file found?",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_SummaryFound\"",
+          "USE_ADVANCED": "\"true\"",
+          "ADVANCED_COND": "\"!StringHandling.IS_EMPTY((String)globalMap.get(\\\"tFileList_Summary_CURRENT_FILEPATH\\\"))\""
+        },
+        "rationale": "Decision on presence of a matching summary file becomes a filter condition in Talend."
+      },
+      {
+        "boomi_shape_name": "Summary file not found alert path",
+        "boomi_shape_type": "documentproperties + processroute + branch",
+        "talend_component": "tDie",
+        "parameters": {
+          "UNIQUE_NAME": "\"tDie_SummaryMissing\"",
+          "MESSAGE": "\"\\\"Summary file not found\\\"\"",
+          "CODE": "\"-1\"",
+          "PRIORITY": "\"5\"",
+          "EXIT_JVM": "\"false\""
+        },
+        "rationale": "This is another explicit failure/logging branch. tDie is the dedicated Talend error component."
+      },
+      {
+        "boomi_shape_name": "Answers file check/get",
+        "boomi_shape_type": "branch + connectoraction(disk Get)",
+        "talend_component": "tFileList",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileList_Answers\"",
+          "DIRECTORY": "\"context.Check_Answers_File_Directory\"",
+          "FILEMASK": "\"context.Check_Answers_File_File_Filter\"",
+          "CASE_SENSITIVE": "\"DEFAULT\"",
+          "GLOBEXPRESSIONS": "\"true\""
+        },
+        "rationale": "Same disk file-check pattern; tFileList is the native Talend equivalent."
+      },
+      {
+        "boomi_shape_name": "SFTP Answer props",
+        "boomi_shape_type": "documentproperties",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_AnswerProps\"",
+          "VARIABLES": "\"DPP_Answer_File_Check=\\\"FoundAnswerFile\\\";DPP_AnsFileName=(String)globalMap.get(\\\"tFileList_Answers_CURRENT_FILE\\\");DPP_SourceName=\\\"|\\\"\""
+        },
+        "rationale": "Despite the label, this is just process/document property assignment from the found file metadata. tSetGlobalVar is the correct Talend-native holder for execution-scope values."
+      },
+      {
+        "boomi_shape_name": "Processing initiated parallel branch + success vars + route",
+        "boomi_shape_type": "branch + documentproperties + processroute",
+        "talend_component": "tParallelize",
+        "parameters": {
+          "UNIQUE_NAME": "\"tParallelize_Shape4\"",
+          "DIE_ON_ERROR": "\"true\"",
+          "WAIT_FOR": "\"ALL\""
+        },
+        "rationale": "Boomi branch fans out into four concurrent paths: initiation logging, summary processing/archive, answers processing/archive, and completion logging. KB confirms tParallelize and even cites this exact job as an example source. The initiation logging side-effect is folded into one branch of the parallel orchestration."
+      },
+      {
+        "boomi_shape_name": "Answers file found?",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_AnswerFound\"",
+          "USE_ADVANCED": "\"true\"",
+          "ADVANCED_COND": "\"!StringHandling.IS_EMPTY((String)globalMap.get(\\\"tFileList_Answers_CURRENT_FILEPATH\\\"))\""
+        },
+        "rationale": "Presence/absence decision becomes a Talend filter."
+      },
+      {
+        "boomi_shape_name": "Answers file not found / warning-exception path",
+        "boomi_shape_type": "branch + documentproperties + processroute + notify + exception",
+        "talend_component": "tDie",
+        "parameters": {
+          "UNIQUE_NAME": "\"tDie_AnswerMissing\"",
+          "MESSAGE": "\"\\\"Answers file not found\\\"\"",
+          "CODE": "\"-1\"",
+          "PRIORITY": "\"5\"",
+          "EXIT_JVM": "\"false\""
+        },
+        "rationale": "This branch is semantically an error path with warning/alert side effects. Talend error-handling guidance supports using dedicated error components; tDie is the closest fit among documented candidates."
+      },
+      {
+        "boomi_shape_name": "**Process and Archive Summary**",
+        "boomi_shape_type": "connectoraction(disk Get)",
+        "talend_component": "tFileInputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileInputDelimited_ProcessAndArchiveSummary\"",
+          "FILENAME": "\"((String)globalMap.get(\\\"tFileList_Summary_CURRENT_FILEPATH\\\"))\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "FIELDSEPARATOR": "\"|\"",
+          "HEADER": "\"0\"",
+          "FOOTER": "\"0\"",
+          "DIE_ON_ERROR": "\"true\""
+        },
+        "rationale": "For actual file content ingestion from disk, Talend's native file reader is appropriate. KB for tFileInputDelimited explicitly shows an observed metadata connector named tFileInputDelimited_ProcessAndArchiveSummary, which strongly confirms this mapping pattern for the source job family."
+      },
+      {
+        "boomi_shape_name": "Split_Summary",
+        "boomi_shape_type": "dataprocess",
+        "talend_component": "tFileInputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileInputDelimited_SplitSummary\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "FIELDSEPARATOR": "\"|\"",
+          "HEADER": "\"0\"",
+          "FOOTER": "\"0\"",
+          "SPLITRECORD": "\"true\""
+        },
+        "rationale": "Boomi dataprocess 'Split Documents' with split_line semantics means break the file into one document per line. In Talend, the dedicated native way is to read the file as delimited rows, one row per line, using tFileInputDelimited. This component is confirmed in KB; no custom Java is needed."
+      },
+      {
+        "boomi_shape_name": "remove header/trailer",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_RemoveSummaryHeaderTrailer\"",
+          "USE_ADVANCED": "\"true\"",
+          "ADVANCED_COND": "\"!row1.column1.matches(\\\"<header-or-trailer-regex>\\\")\""
+        },
+        "rationale": "A regex-based decision that removes header/trailer records is a direct filter operation. tFilterRow is the dedicated Talend component for this."
+      },
+      {
+        "boomi_shape_name": "shape61",
+        "boomi_shape_type": "flowcontrol",
+        "talend_component": "tParallelize",
+        "parameters": {
+          "UNIQUE_NAME": "\"tParallelize_SummaryFlowControl\"",
+          "DIE_ON_ERROR": "\"true\"",
+          "WAIT_FOR": "\"ALL\""
+        },
+        "rationale": "Boomi flowcontrol with chunkStyle=threadOnly indicates threaded execution control rather than data transformation. Among documented Talend candidates, tParallelize is the dedicated orchestration component for parallel/threaded branches and is preferable to custom Java."
+      },
+      {
+        "boomi_shape_name": "Member Validation",
+        "boomi_shape_type": "processcall",
+        "talend_component": "tRunJob",
+        "parameters": {
+          "UNIQUE_NAME": "\"tRunJob_MemberValidation\"",
+          "PROCESS": "\"\\\"d875070c-74e3-47a6-9fb8-e8deea7c36ef\\\"\"",
+          "TRANSMIT_WHOLE_CONTEXT": "\"true\"",
+          "DIE_ON_CHILD_ERROR": "\"true\"",
+          "USE_INDEPENDENT_PROCESS": "\"false\""
+        },
+        "rationale": "Boomi processcall maps directly to Talend child-job invocation. tRunJob is confirmed in KB and is the standard dedicated component."
+      },
+      {
+        "boomi_shape_name": "**Disk Properties** + **Archive Summary**",
+        "boomi_shape_type": "documentproperties + connectoraction(disk Send)",
+        "talend_component": "tFileOutputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileOutputDelimited_ArchiveSummary\"",
+          "FILENAME": "\"context.Process_and_Archive_Summary_Directory + \\\"/\\\" + (String)globalMap.get(\\\"tFileList_Summary_CURRENT_FILE\\\")\"",
+          "FIELDSEPARATOR": "\"|\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "APPEND": "\"false\"",
+          "INCLUDEHEADER": "\"false\"",
+          "CREATE": "\"true\""
+        },
+        "rationale": "Boomi tracks disk directory/file name then sends the document to an archive location. In Talend this is a standard file write operation; tFileOutputDelimited is the documented native file output component."
+      },
+      {
+        "boomi_shape_name": "**Process and  Archive Answers**",
+        "boomi_shape_type": "connectoraction(disk Get)",
+        "talend_component": "tFileInputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileInputDelimited_ProcessAndArchiveAnswers\"",
+          "FILENAME": "\"((String)globalMap.get(\\\"tFileList_Answers_CURRENT_FILEPATH\\\"))\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "FIELDSEPARATOR": "\"|\"",
+          "HEADER": "\"0\"",
+          "FOOTER": "\"0\"",
+          "DIE_ON_ERROR": "\"true\""
+        },
+        "rationale": "Actual disk file ingestion for answers should use Talend's native delimited file input. KB explicitly shows an observed connector named tFileInputDelimited_ProcessAndArchiveAnswers."
+      },
+      {
+        "boomi_shape_name": "Answers branch + Split_Answers",
+        "boomi_shape_type": "branch + dataprocess",
+        "talend_component": "tFileInputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileInputDelimited_SplitAnswers\"",
+          "FILENAME": "\"((String)globalMap.get(\\\"tFileList_Answers_CURRENT_FILEPATH\\\"))\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "FIELDSEPARATOR": "\"|\"",
+          "HEADER": "\"0\"",
+          "FOOTER": "\"0\""
+        },
+        "rationale": "Boomi split_profile also represents document splitting into logical records for downstream processing. Given the available evidence and the instruction to avoid tJava when a dedicated component exists, tFileInputDelimited is the best native Talend fit for row-wise parsing/splitting of the answers file."
+      },
+      {
+        "boomi_shape_name": "remove header/trailer",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_RemoveAnswerHeaderTrailer\"",
+          "USE_ADVANCED": "\"true\"",
+          "ADVANCED_COND": "\"!row1.column1.matches(\\\"<header-or-trailer-regex>\\\")\""
+        },
+        "rationale": "Regex-based header/trailer removal is a filter operation; tFilterRow is the dedicated component."
+      },
+      {
+        "boomi_shape_name": "sub-process call",
+        "boomi_shape_type": "processcall",
+        "talend_component": "tRunJob",
+        "parameters": {
+          "UNIQUE_NAME": "\"tRunJob_AnswersChildProcess\"",
+          "PROCESS": "\"\\\"d52bb092-a57d-4499-9676-97ad806ff009\\\"",
+          "TRANSMIT_WHOLE_CONTEXT": "\"true\"",
+          "DIE_ON_CHILD_ERROR": "\"true\"",
+          "USE_INDEPENDENT_PROCESS": "\"false\""
+        },
+        "rationale": "Second Boomi subprocess invocation maps to tRunJob."
+      },
+      {
+        "boomi_shape_name": "**Disk Properties** + **Archive Answers**",
+        "boomi_shape_type": "documentproperties + connectoraction(disk Send)",
+        "talend_component": "tFileOutputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileOutputDelimited_ArchiveAnswers\"",
+          "FILENAME": "\"context.Process_and_Archive_Summary_Directory + \\\"/\\\" + (String)globalMap.get(\\\"tFileList_Answers_CURRENT_FILE\\\")\"",
+          "FIELDSEPARATOR": "\"|\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "APPEND": "\"false\"",
+          "INCLUDEHEADER": "\"false\"",
+          "CREATE": "\"true\""
+        },
+        "rationale": "Archive write for answers is the same native file-output pattern as summary archiving."
+      },
+      {
+        "boomi_shape_name": "Completion success vars + dashboard alerting",
+        "boomi_shape_type": "documentproperties + processroute",
+        "talend_component": "tSetGlobalVar",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSetGlobalVar_Completion\"",
+          "VARIABLES": "\"DPP_ProcessingStep=\\\"55\\\";DPP_ProcessStatus=\\\"1\\\";DPP_ProcessMsg=\\\"ARIA Assessments processing completed.\\\"\""
+        },
+        "rationale": "Final success state is just runtime variable assignment for downstream logging/monitoring. tSetGlobalVar is the native Talend equivalent for these Boomi process properties."
+      }
+    ]
+  },
+  "structure": {
+    "components": [
+      {
+        "unique_name": "tFilterRow_RemoveHeaderTrailer",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tFilterRow_RemoveHeaderTrailer_2",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tSetGlobalVar_FileCheckProperties",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tDie_SuccessVariables",
+        "component": "tDie"
+      },
+      {
+        "unique_name": "tFileList_Shape133",
+        "component": "tFileList"
+      },
+      {
+        "unique_name": "tFilterRow_Shape137",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tSetGlobalVar_QuestionProperties",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tDie_Shape131",
+        "component": "tDie"
+      },
+      {
+        "unique_name": "tFileList_Shape120",
+        "component": "tFileList"
+      },
+      {
+        "unique_name": "tFilterRow_Shape127",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tSetGlobalVar_SummaryProperties",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tFileList_Shape183",
+        "component": "tFileList"
+      },
+      {
+        "unique_name": "tFilterRow_Shape119",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tSetGlobalVar_SFTPAnswerProps",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tDie_Shape172",
+        "component": "tDie"
+      },
+      {
+        "unique_name": "tParallelize_Shape4",
+        "component": "tParallelize"
+      },
+      {
+        "unique_name": "tFileInputDelimited_ProcessAndArchiveSummary",
+        "component": "tFileInputDelimited"
+      },
+      {
+        "unique_name": "tFileInputDelimited_ProcessAndArchiveAnswers",
+        "component": "tFileInputDelimited"
+      },
+      {
+        "unique_name": "tSetGlobalVar_SuccessVariables",
+        "component": "tSetGlobalVar"
+      },
+      {
+        "unique_name": "tFilterRow_Shape182",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tFileInputDelimited_Shape125",
+        "component": "tFileInputDelimited"
+      },
+      {
+        "unique_name": "tFileInputDelimited_SplitSummary",
+        "component": "tFileInputDelimited"
+      },
+      {
+        "unique_name": "tFileOutputDelimited_DiskProperties",
+        "component": "tFileOutputDelimited"
+      },
+      {
+        "unique_name": "tFileOutputDelimited_DiskProperties_2",
+        "component": "tFileOutputDelimited"
+      },
+      {
+        "unique_name": "tParallelize_Shape61",
+        "component": "tParallelize"
+      },
+      {
+        "unique_name": "tRunJob_Shape141",
+        "component": "tRunJob"
+      },
+      {
+        "unique_name": "tRunJob_MemberValidation",
+        "component": "tRunJob"
+      }
+    ],
+    "connections": [
+      {
+        "source": "tParallelize_Shape4",
+        "target": "tFileInputDelimited_ProcessAndArchiveSummary",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tParallelize_Shape4",
+        "target": "tFileInputDelimited_ProcessAndArchiveAnswers",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tParallelize_Shape4",
+        "target": "tSetGlobalVar_SuccessVariables",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileInputDelimited_SplitSummary",
+        "target": "tParallelize_Shape61",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileInputDelimited_Shape125",
+        "target": "tRunJob_Shape141",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tParallelize_Shape61",
+        "target": "tRunJob_MemberValidation",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tSetGlobalVar_SFTPAnswerProps",
+        "target": "tParallelize_Shape4",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileList_Shape120",
+        "target": "tFilterRow_Shape127",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tFilterRow_Shape119",
+        "target": "tDie_Shape172",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tSetGlobalVar_SummaryProperties",
+        "target": "tFileList_Shape183",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileInputDelimited_Shape125",
+        "target": "tFileOutputDelimited_DiskProperties_2",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_Shape127",
+        "target": "tDie_Shape172",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileList_Shape133",
+        "target": "tFilterRow_Shape137",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tSetGlobalVar_QuestionProperties",
+        "target": "tFileList_Shape120",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFilterRow_Shape137",
+        "target": "tDie_Shape131",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFileList_Shape133",
+        "target": "tSetGlobalVar_QuestionProperties",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tFileList_Shape183",
+        "target": "tSetGlobalVar_SFTPAnswerProps",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tFileList_Shape120",
+        "target": "tSetGlobalVar_SummaryProperties",
+        "connector": "ITERATE"
+      },
+      {
+        "source": "tFileInputDelimited_ProcessAndArchiveSummary",
+        "target": "tFilterRow_Shape182",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFileInputDelimited_ProcessAndArchiveAnswers",
+        "target": "tFileInputDelimited_Shape125",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tSetGlobalVar_FileCheckProperties",
+        "target": "tFileList_Shape133",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tFilterRow_Shape182",
+        "target": "tFileInputDelimited_SplitSummary",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_Shape182",
+        "target": "tFileOutputDelimited_DiskProperties",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFileList_Shape183",
+        "target": "tFilterRow_Shape119",
+        "connector": "ITERATE"
+      }
+    ],
+    "context_parameters": [
+      {
+        "name": "ORDER_INPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "ORDER_OUTPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "SFTP_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PRIVATE_KEY",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "SFTP_REMOTE_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "STOREFRONT_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_SCOPE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_API_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_DB",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_LAST_RUN_DEFAULT_ISO",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "WS_LISTENER_BASE_PATH",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "OPS_ALERT_EMAIL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "Questions_File_Directory",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "Questions_File_File_Filter",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "Check_Answers_File_Directory",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "Check_Answers_File_File_Filter",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "Check_Summary_File_Directory",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "Check_Summary_File_File_Filter",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "Process_and_Archive_Summary_Directory",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "Process_and_Archive_Summary_File_Filter",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "Process_and_Archive_Answers_Directory",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "Process_and_Archive_Answers_File_Filter",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "PP_PROCESSNAME",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_LOG_DATETIME",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_SOURCE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_DATATYPE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_PROCESS_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_PROCESS_STATUS",
+        "value": "0",
+        "type": "id_String"
+      },
+      {
+        "name": "PP_DOMAIN",
+        "value": "",
+        "type": "id_String"
+      }
+    ],
+    "connector_counts": {
+      "FLOW": 7,
+      "COMPONENT_OK": 11,
+      "ITERATE": 6
+    },
+    "node_count": 27,
+    "connection_count": 24,
+    "isolated_nodes": [
+      "tFilterRow_RemoveHeaderTrailer",
+      "tFilterRow_RemoveHeaderTrailer_2",
+      "tDie_SuccessVariables"
+    ]
+  }
+}

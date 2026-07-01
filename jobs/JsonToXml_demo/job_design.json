@@ -1,0 +1,132 @@
+{
+  "job_name": "JsonToXml_demo",
+  "analyzer": {
+    "process_description": "This process reads JSON files from a local disk directory, parses each file into a structured object, and transforms selected fields into an XML invoice structure. It maps invoice header fields and repeating line item fields from the JSON payload into XML elements and attributes. The resulting XML is printed to standard output rather than being written to a file or sent over the network. No explicit error-handling, branching, or retry logic is defined in the XML.",
+    "functional_steps": [
+      "read files matching *.json from ./input",
+      "parse the JSON document into a structured object",
+      "map invoiceId to Invoice/InvoiceId",
+      "map customerName to Invoice/Customer",
+      "map invoiceTotal to Invoice/Total",
+      "map currency to Invoice/Total/@currency",
+      "map lineItems[].sku to Invoice/Lines/Line/@sku",
+      "map lineItems[].qty to Invoice/Lines/Line/@qty",
+      "map lineItems[].unitPrice to Invoice/Lines/Line/@unitPrice",
+      "print the resulting XML to stdout"
+    ],
+    "config_values": {
+      "directory": "./input",
+      "fileFilter": "*.json",
+      "deleteAfterRead": "false",
+      "action": "print",
+      "mappings": "invoiceId->Invoice/InvoiceId;customerName->Invoice/Customer;invoiceTotal->Invoice/Total;currency->Invoice/Total/@currency;lineItems[].sku->Invoice/Lines/Line/@sku;lineItems[].qty->Invoice/Lines/Line/@qty;lineItems[].unitPrice->Invoice/Lines/Line/@unitPrice"
+    },
+    "external_refs": [],
+    "complexity_notes": [
+      "Linear 4-shape flow with no branching or looping shapes",
+      "Transformation includes repeating lineItems[] mapped into XML attributes",
+      "Output is stdout only, so target persistence is not defined in-process"
+    ],
+    "migration_risks": [
+      "JSON-to-XML array handling for lineItems[] must preserve intended XML repetition semantics",
+      "Map definition is embedded as a compact string and may need manual reconstruction",
+      "Printing to stdout may not match the operational output pattern required on the target platform"
+    ],
+    "shape_count": 4,
+    "connection_count": 3
+  },
+  "designer": {
+    "summary": "Best-fit Talend design is a 4-step row flow: tFileInputJSON -> tMap -> tWriteXMLField -> tLogRow. The unmapped 'Parse JSON string to dict' shape is covered by documented dedicated component tFileInputJSON, not custom Java. XML creation is best handled by tWriteXMLField after a tMap prepares header and line-item fields. Main migration risk is preserving lineItems[] as repeated XML Line elements under one Invoice; this requires careful schema design/grouping in tFileInputJSON+tMap+tWriteXMLField, and the Boomi compact mapping string must be manually rebuilt in the Talend mapper/XML tree.",
+    "planned_components": [
+      {
+        "boomi_shape_name": "Read JSON file from disk + Parse JSON string to dict",
+        "boomi_shape_type": "connector.disk + dataProcess",
+        "talend_component": "tFileInputJSON",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileInputJSON_1\"",
+          "FILENAME": "\"./input\"",
+          "READ_BY_JSONPATH": "\"true\"",
+          "JSON_PATH_VERSION": "\"JSONPath\"",
+          "LOOP_QUERY": "\"$\"",
+          "USE_LOOP_AS_ROOT": "\"true\"",
+          "DIE_ON_ERROR": "\"false\""
+        },
+        "rationale": "This consolidates the Boomi disk-read start shape and the JSON parse shape into one Talend reader, which is the Talend idiom for file-based JSON ingestion. KB confirms tFileInputJSON exists and is intended to read JSON files and extract fields via loop query and mappings. Because Boomi reads files from a directory with filter *.json while Talend has no separate start/stop shapes, implement the source as a JSON file input over the input location and configure schema/mappings for invoiceId, customerName, invoiceTotal, currency, and lineItems. Manual job design should account for directory iteration/file mask behavior around ./input and *.json."
+      },
+      {
+        "boomi_shape_name": "Convert dict to XML",
+        "boomi_shape_type": "map",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_1\"",
+          "MAP": "\"Reconstruct Boomi mappings: invoiceId->Invoice/InvoiceId; customerName->Invoice/Customer; invoiceTotal->Invoice/Total; currency->Invoice/Total/@currency; lineItems[].sku->Line/@sku; lineItems[].qty->Line/@qty; lineItems[].unitPrice->Line/@unitPrice\"",
+          "DIE_ON_ERROR": "\"false\""
+        },
+        "rationale": "tMap is the correct documented Talend mapper for the Boomi map shape and was already provided in the prefetched KB. Use it to normalize/prepare the row structure for XML generation, especially separating invoice header fields from repeating line item fields. The compact Boomi mapping string must be manually reconstructed in the Talend mapper metadata and expressions."
+      },
+      {
+        "boomi_shape_name": "Convert dict to XML",
+        "boomi_shape_type": "map",
+        "talend_component": "tWriteXMLField",
+        "parameters": {
+          "UNIQUE_NAME": "\"tWriteXMLField_1\"",
+          "ROOT_TAG": "\"Invoice\"",
+          "ROW_TAG": "\"Line\"",
+          "OUTPUT_COLUMN": "\"xml_out\"",
+          "GROUP_BY": "\"invoiceId\"",
+          "MAPPING": "\"Invoice/InvoiceId from invoiceId; Invoice/Customer from customerName; Invoice/Total text from invoiceTotal; Invoice/Total/@currency from currency; Invoice/Lines/Line/@sku from sku; Invoice/Lines/Line/@qty from qty; Invoice/Lines/Line/@unitPrice from unitPrice\""
+        },
+        "rationale": "The Boomi map target is XML, and KB confirms tWriteXMLField exists specifically to create an XML structure in an output field from incoming rows. This is the dedicated Talend component for generating hierarchical XML, including attributes and grouped repeating elements. It is preferable to forcing XML assembly in code. Grouping by invoiceId preserves one invoice header with repeated Line elements for lineItems[]."
+      },
+      {
+        "boomi_shape_name": "Print XML to stdout",
+        "boomi_shape_type": "stop",
+        "talend_component": "tLogRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tLogRow_1\"",
+          "MODE": "\"Basic\"",
+          "PRINT_HEADER": "\"false\"",
+          "PRINT_UNIQUE_NAME": "\"false\""
+        },
+        "rationale": "Boomi's final action is print to stdout. KB confirms tLogRow exists and prints incoming rows to the console/log, making it the closest dedicated Talend sink for stdout-style output. Configure it to print the XML output column produced by tWriteXMLField."
+      }
+    ]
+  },
+  "structure": {
+    "components": [
+      {
+        "unique_name": "tFileInputJSON_1",
+        "component": "tFileInputJSON"
+      },
+      {
+        "unique_name": "tMap_1",
+        "component": "tMap"
+      },
+      {
+        "unique_name": "tWriteXMLField_1",
+        "component": "tWriteXMLField"
+      },
+      {
+        "unique_name": "tLogRow_1",
+        "component": "tLogRow"
+      }
+    ],
+    "connections": [
+      {
+        "source": "tMap_1",
+        "target": "tLogRow_1",
+        "connector": "FLOW"
+      }
+    ],
+    "context_parameters": [],
+    "connector_counts": {
+      "FLOW": 1
+    },
+    "node_count": 4,
+    "connection_count": 1,
+    "isolated_nodes": [
+      "tFileInputJSON_1",
+      "tWriteXMLField_1"
+    ]
+  }
+}

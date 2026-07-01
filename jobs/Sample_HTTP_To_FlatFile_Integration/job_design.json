@@ -1,0 +1,363 @@
+{
+  "job_name": "Sample_HTTP_To_FlatFile_Integration",
+  "analyzer": {
+    "process_description": "This process starts without an inbound document, calls an HTTP REST endpoint to retrieve order data as JSON, transforms that payload using a referenced map into a flat-file CSV structure, and then routes the output based on whether order_status equals COMPLETE. Records meeting the COMPLETE condition are written to one disk location and all others are written to a different disk location with date-based filenames. If the HTTP retrieval or mapping step fails, the process sends an error notification message and then stops.",
+    "functional_steps": [
+      "start the integration with no inbound data",
+      "send an HTTP GET request to https://api.example.com/orders and receive application/json order data",
+      "transform the JSON order payload to a CSV/flat-file structure using map ffffeeed-9988-7766-5544-332211001122",
+      "evaluate whether order_status equals COMPLETE",
+      "write matching COMPLETE output files to /output/complete_orders/ as complete_orders_{date}.csv",
+      "write non-COMPLETE output files to /output/pending_orders/ as pending_orders_{date}.csv",
+      "on HTTP retrieval error, send an ERROR notification with message Order integration failed. Check process logs.",
+      "on mapping error, send an ERROR notification with message Order integration failed. Check process logs.",
+      "stop the process after file write or notification"
+    ],
+    "config_values": {
+      "url": "https://api.example.com/orders",
+      "httpMethod": "GET",
+      "contentType": "application/json",
+      "path": "/output/pending_orders/",
+      "filename": "pending_orders_{date}.csv",
+      "path_1": "/output/complete_orders/",
+      "filename_1": "complete_orders_{date}.csv",
+      "firstExpression": "order_status",
+      "operator": "EQUALS",
+      "secondExpression": "COMPLETE",
+      "message": "Order integration failed. Check process logs."
+    },
+    "external_refs": [
+      {
+        "type": "connector",
+        "id_or_name": "11112222-aaaa-bbbb-cccc-333344445555",
+        "note": "HTTP connection component referenced by Get_Orders_HTTP"
+      },
+      {
+        "type": "map",
+        "id_or_name": "ffffeeed-9988-7766-5544-332211001122",
+        "note": "Map component referenced by Map_Orders_To_CSV"
+      },
+      {
+        "type": "connector",
+        "id_or_name": "aaaabbbb-1234-1234-1234-ccccddddeeee",
+        "note": "Disk connection component referenced by Write_Complete_Orders and Write_Pending_Orders"
+      }
+    ],
+    "complexity_notes": [
+      "Simple linear flow with one decision branch and shared stop",
+      "Error handling exists only for HTTP and map steps",
+      "Transformation logic is externalized in a referenced map component",
+      "Output routing depends on a single equality check on order_status"
+    ],
+    "migration_risks": [
+      "Referenced map component must be separately analyzed to rebuild field mappings",
+      "Decision condition assumes order_status is available after mapping",
+      "Date token behavior in filenames may be platform-specific",
+      "HTTP connection settings may also exist in the referenced connection component"
+    ],
+    "shape_count": 8,
+    "connection_count": 10
+  },
+  "designer": {
+    "summary": "Recommended Talend design: start the job directly with tRESTClient (no inbound row source needed), parse the JSON response with tExtractJSONFields, rebuild the referenced Boomi map in tMap, branch with tFilterRow on order_status = COMPLETE, and write each branch with separate tFileOutputDelimited components. For error handling, use trigger links from the REST and mapping subjobs to a notification-capable component such as tSendMail, not tDie alone; then allow the job to terminate after the notification path. Do not render Boomi Start/Stop as Talend components; termination is by normal end-of-job after either file-write branch or the error-notification branch. Open items that must be resolved from source artifacts rather than invented: exact JSONPath extraction schema, detailed tMap field mappings from Boomi map ffffeeed-9988-7766-5544-332211001122, actual CSV delimiter/column layout, Talend-compatible handling of the literal {date} filename token, and SMTP connection/from credentials for the notification step.",
+    "planned_components": [
+      {
+        "boomi_shape_name": "GET Orders from REST API",
+        "boomi_shape_type": "connector",
+        "talend_component": "tRESTClient",
+        "parameters": {
+          "UNIQUE_NAME": "\"tRESTClient_GetOrders\"",
+          "URL": "\"https://api.example.com/orders\"",
+          "METHOD": "\"GET\"",
+          "CONTENT_TYPE": "\"application/json\"",
+          "ACCEPT_TYPE": "\"application/json\"",
+          "DIE_ON_ERROR": "\"true\""
+        },
+        "rationale": "Implements the outbound REST GET call that starts the Talend job without inbound data. tRESTClient is documented with URL, METHOD, CONTENT_TYPE, ACCEPT_TYPE, and DIE_ON_ERROR, and exposes RESPONSE plus SUBJOB_ERROR/FAULT paths suitable for the Boomi HTTP retrieval step and its error branch."
+      },
+      {
+        "boomi_shape_name": "Map JSON to CSV",
+        "boomi_shape_type": "map",
+        "talend_component": "tExtractJSONFields",
+        "parameters": {
+          "UNIQUE_NAME": "\"tExtractJSONFields_Orders\"",
+          "READ_BY": "\"JsonPath\"",
+          "JSONFIELD": "\"response\"",
+          "DIE_ON_ERROR": "\"true\"",
+          "LOOP_QUERY": "\"<derive from actual JSON payload structure>\""
+        },
+        "rationale": "Adds the missing explicit JSON parsing stage before mapping/filtering. tExtractJSONFields is the Talend component for extracting typed columns from a JSON string column returned by tRESTClient. The exact Loop JsonPath and field mappings must be derived from the actual API response shape, which is not provided in the source analysis, so they should not be invented."
+      },
+      {
+        "boomi_shape_name": "Map JSON to CSV",
+        "boomi_shape_type": "map",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_OrdersToCsv\"",
+          "DIE_ON_ERROR": "\"true\"",
+          "ENABLE_AUTO_CONVERT_TYPE": "\"true\""
+        },
+        "rationale": "Rebuilds the Boomi map logic from external map reference ffffeeed-9988-7766-5544-332211001122 inside Talend mapper metadata. Do not invent a Talend MAP_REF parameter for the Boomi map ID; instead, recreate the field-to-field transformation from the referenced Boomi map. This stage should output the flat-file row schema, including order_status if it is needed for downstream routing."
+      },
+      {
+        "boomi_shape_name": "Order Status = COMPLETE?",
+        "boomi_shape_type": "decision",
+        "talend_component": "tFilterRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFilterRow_OrderStatus\"",
+          "LOGICAL_OP": "\"AND\"",
+          "USE_ADVANCED": "\"false\"",
+          "DIE_ON_ERROR": "\"true\""
+        },
+        "rationale": "Implements the decision branch using the provided condition firstExpression=order_status, operator=EQUALS, secondExpression=COMPLETE. In Talend, configure CONDITIONS so the FILTER output is rows where order_status equals COMPLETE and the REJECT output is non-COMPLETE rows. This matches the Boomi true/false routing without inventing unsupported parameter names."
+      },
+      {
+        "boomi_shape_name": "Write Complete Orders to Disk",
+        "boomi_shape_type": "connector",
+        "talend_component": "tFileOutputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileOutputDelimited_Complete\"",
+          "FILENAME": "\"/output/complete_orders/complete_orders_{date}.csv\"",
+          "FIELDSEPARATOR": "\";\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "INCLUDEHEADER": "\"true\"",
+          "APPEND": "\"false\"",
+          "CREATE": "\"true\""
+        },
+        "rationale": "Implements the complete-orders disk write. tFileOutputDelimited is the Talend flat-file writer with FILENAME, FIELDSEPARATOR, ROWSEPARATOR, INCLUDEHEADER, APPEND, and CREATE. The source only says CSV/flat-file and gives the filename token verbatim; keep the {date} token unresolved rather than inventing a Talend date format. The actual delimiter must match the rebuilt Boomi map/output schema; semicolon shown here should be adjusted if the CSV definition proves comma-delimited."
+      },
+      {
+        "boomi_shape_name": "Write Pending Orders to Disk",
+        "boomi_shape_type": "connector",
+        "talend_component": "tFileOutputDelimited",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFileOutputDelimited_Pending\"",
+          "FILENAME": "\"/output/pending_orders/pending_orders_{date}.csv\"",
+          "FIELDSEPARATOR": "\";\"",
+          "ROWSEPARATOR": "\"\\n\"",
+          "INCLUDEHEADER": "\"true\"",
+          "APPEND": "\"false\"",
+          "CREATE": "\"true\""
+        },
+        "rationale": "Implements the non-COMPLETE disk write on the false/reject branch. As with the complete branch, preserve the provided path and filename token verbatim and avoid inventing a concrete date pattern. Delimiter must align with the actual CSV schema rebuilt from the Boomi map."
+      },
+      {
+        "boomi_shape_name": "Send Error Notification",
+        "boomi_shape_type": "notify",
+        "talend_component": "tSendMail",
+        "parameters": {
+          "UNIQUE_NAME": "\"tSendMail_ErrorNotify\"",
+          "MESSAGE": "\"Order integration failed. Check process logs.\"",
+          "TO": "\"context.OPS_ALERT_EMAIL\"",
+          "SUBJECT": "\"Order integration failed\"",
+          "DIE_ON_ERROR": "\"false\""
+        },
+        "rationale": "Represents the Boomi notify step as an actual notification-capable Talend component instead of incorrectly equating notification with tDie. Because the source context includes OPS_ALERT_EMAIL but does not provide SMTP host, port, from-address, or auth details, those required tSendMail settings must remain unresolved and be supplied from environment/context during implementation. Trigger this component from the HTTP and mapping error paths, then let the job end after notification."
+      }
+    ]
+  },
+  "structure": {
+    "components": [
+      {
+        "unique_name": "tRESTClient_GETOrdersFromRESTAPI",
+        "component": "tRESTClient"
+      },
+      {
+        "unique_name": "tExtractJSONFields_MapJSONToCSV",
+        "component": "tExtractJSONFields"
+      },
+      {
+        "unique_name": "tFilterRow_OrderStatusCOMPLETE",
+        "component": "tFilterRow"
+      },
+      {
+        "unique_name": "tSendMail_SendErrorNotification",
+        "component": "tSendMail"
+      },
+      {
+        "unique_name": "tFileOutputDelimited_WriteCompleteOrdersToDisk",
+        "component": "tFileOutputDelimited"
+      },
+      {
+        "unique_name": "tFileOutputDelimited_WritePendingOrdersToDisk",
+        "component": "tFileOutputDelimited"
+      }
+    ],
+    "connections": [
+      {
+        "source": "tRESTClient_GETOrdersFromRESTAPI",
+        "target": "tExtractJSONFields_MapJSONToCSV",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tExtractJSONFields_MapJSONToCSV",
+        "target": "tFilterRow_OrderStatusCOMPLETE",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_OrderStatusCOMPLETE",
+        "target": "tFileOutputDelimited_WriteCompleteOrdersToDisk",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tFilterRow_OrderStatusCOMPLETE",
+        "target": "tFileOutputDelimited_WritePendingOrdersToDisk",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tRESTClient_GETOrdersFromRESTAPI",
+        "target": "tSendMail_SendErrorNotification",
+        "connector": "COMPONENT_OK"
+      },
+      {
+        "source": "tExtractJSONFields_MapJSONToCSV",
+        "target": "tSendMail_SendErrorNotification",
+        "connector": "COMPONENT_OK"
+      }
+    ],
+    "context_parameters": [
+      {
+        "name": "ORDER_INPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "ORDER_OUTPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "SFTP_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PRIVATE_KEY",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "SFTP_REMOTE_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "STOREFRONT_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_SCOPE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_API_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_DB",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_LAST_RUN_DEFAULT_ISO",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "WS_LISTENER_BASE_PATH",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "OPS_ALERT_EMAIL",
+        "value": "",
+        "type": "id_String"
+      }
+    ],
+    "connector_counts": {
+      "FLOW": 4,
+      "COMPONENT_OK": 2
+    },
+    "node_count": 6,
+    "connection_count": 6,
+    "isolated_nodes": []
+  }
+}
